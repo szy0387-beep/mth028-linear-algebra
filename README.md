@@ -12,9 +12,22 @@
 | [notes/mth028-3.2-properties-of-determinants.html](notes/mth028-3.2-properties-of-determinants.html) | §3.2 Properties of Determinants | 行列式的性质、可逆判据与计算技巧 |
 | [practice/mth028-practice-room.html](practice/mth028-practice-room.html) | 交互式练习室 | 题库练习、自动判分、解析、进度保存 |
 
+## 在线阅读
+
+GitHub Pages 站点：<https://szy0387-beep.github.io/mth028-linear-algebra/>
+
+| 页面 | 链接 |
+|---|---|
+| §2.9 Dimension and Rank | <https://szy0387-beep.github.io/mth028-linear-algebra/notes/mth028-2.9-dimension-and-rank.html> |
+| §3.1 Introduction to Determinants | <https://szy0387-beep.github.io/mth028-linear-algebra/notes/mth028-3.1-introduction-to-determinants.html> |
+| §3.2 Properties of Determinants | <https://szy0387-beep.github.io/mth028-linear-algebra/notes/mth028-3.2-properties-of-determinants.html> |
+| 交互式练习室 | <https://szy0387-beep.github.io/mth028-linear-algebra/practice/mth028-practice-room.html> |
+
+> 注意：在 GitHub 仓库页面直接点击 `.html` 文件只会显示源代码，这是 GitHub 的默认行为。请使用上面的 Pages 链接在线阅读，或下载后本地双击打开。
+
 ## 使用方式
 
-- 直接下载或克隆本仓库，双击任意 HTML 文件即可在浏览器中打开；无需安装依赖，可离线使用。
+- 在线直接打开上面的 Pages 链接；或下载 / 克隆本仓库，双击任意 HTML 文件在浏览器中打开。无需安装依赖，可离线使用。
 - 讲义结构：原文要点 → 中文讲解 → 推导过程 → 考点 / 易错提醒 → 速查卡。
 - 练习室：选择章节练习，自动判分并显示解析；练习进度保存在浏览器 localStorage 中，可导出备份。
 
@@ -22,6 +35,7 @@
 
 ```
 mth028-linear-algebra/
+├── index.html          # GitHub Pages 首页
 ├── README.md
 ├── notes/
 │   ├── mth028-2.9-dimension-and-rank.html

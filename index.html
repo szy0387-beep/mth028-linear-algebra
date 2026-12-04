@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MTH028 Linear Algebra I · 学习资料</title>
+<style>
+  :root{
+    --bg:#f6f5fb; --card:#ffffff; --ink:#231f34; --muted:#6b6580;
+    --accent:#6c4cf1; --accent2:#9a7bff; --line:#e5e1f2;
+    --tag-bg:#efeaff; --tag-ink:#5a3fd6;
+    --shadow:0 10px 30px rgba(76,52,160,.10);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    background:
+      radial-gradient(1200px 500px at 85% -10%, rgba(154,123,255,.18), transparent 60%),
+      radial-gradient(900px 420px at -10% 0%, rgba(108,76,241,.10), transparent 55%),
+      var(--bg);
+    color:var(--ink); line-height:1.7;
+  }
+  .wrap{max-width:960px; margin:0 auto; padding:56px 24px 64px}
+  header.hero{
+    background:linear-gradient(135deg,#5b3df0 0%, #8b6bff 55%, #b39dff 100%);
+    border-radius:22px; padding:44px 40px; color:#fff;
+    box-shadow:var(--shadow); position:relative; overflow:hidden;
+  }
+  header.hero::after{
+    content:""; position:absolute; right:-60px; top:-60px; width:240px; height:240px;
+    border-radius:50%; background:rgba(255,255,255,.12);
+  }
+  header.hero::before{
+    content:""; position:absolute; right:60px; bottom:-90px; width:180px; height:180px;
+    border-radius:50%; background:rgba(255,255,255,.10);
+  }
+  .eyebrow{font-size:13px; letter-spacing:.14em; text-transform:uppercase; opacity:.85; margin:0 0 10px}
+  h1{margin:0 0 10px; font-size:clamp(26px,4vw,38px); line-height:1.25}
+  .sub{margin:0; max-width:640px; opacity:.92; font-size:15.5px}
+  .badges{margin-top:18px; display:flex; flex-wrap:wrap; gap:8px}
+  .badge{
+    font-size:12.5px; padding:4px 11px; border-radius:999px;
+    background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.28);
+  }
+  h2.sec{margin:44px 0 16px; font-size:19px; display:flex; align-items:center; gap:10px}
+  h2.sec::before{content:""; width:6px; height:20px; border-radius:3px; background:linear-gradient(180deg,var(--accent),var(--accent2))}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:16px}
+  a.card{
+    display:block; text-decoration:none; color:inherit; background:var(--card);
+    border:1px solid var(--line); border-radius:16px; padding:22px 22px 18px;
+    box-shadow:0 2px 10px rgba(76,52,160,.05);
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  a.card:hover{transform:translateY(-3px); border-color:#c9bcf5; box-shadow:var(--shadow)}
+  .tag{
+    display:inline-block; font-size:12px; font-weight:600; color:var(--tag-ink);
+    background:var(--tag-bg); padding:2px 10px; border-radius:999px; margin-bottom:12px;
+  }
+  .card h3{margin:0 0 6px; font-size:17px; line-height:1.4}
+  .card p{margin:0; font-size:13.5px; color:var(--muted)}
+  .card .go{display:inline-block; margin-top:14px; font-size:13px; font-weight:600; color:var(--accent)}
+  .card .go::after{content:" →"}
+  .note{
+    margin-top:40px; padding:16px 20px; border-radius:14px;
+    background:#fbfaff; border:1px dashed #d8cff2; font-size:13.5px; color:var(--muted);
+  }
+  footer{margin-top:40px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center}
+  footer a{color:var(--accent); text-decoration:none}
+  footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">XJTLU · MTH028</p>
+    <h1>Linear Algebra I 学习资料</h1>
+    <p class="sub">个人整理的中文批注讲义与交互式练习室。按课堂课件页序组织：原文要点 → 中文讲解 → 推导 → 考点与易错提醒 → 速查卡。</p>
+    <div class="badges">
+      <span class="badge">中文批注讲义 ×3</span>
+      <span class="badge">交互式练习室</span>
+      <span class="badge">单文件 · 无需安装 · 可离线</span>
+    </div>
+  </header>
+
+  <h2 class="sec">中文批注讲义</h2>
+  <div class="grid">
+    <a class="card" href="notes/mth028-2.9-dimension-and-rank.html">
+      <span class="tag">§2.9</span>
+      <h3>Dimension and Rank</h3>
+      <p>子空间的维数、秩与基；基与坐标、秩定理，以及配套练习与速查卡。</p>
+      <span class="go">开始阅读</span>
+    </a>
+    <a class="card" href="notes/mth028-3.1-introduction-to-determinants.html">
+      <span class="tag">§3.1</span>
+      <h3>Introduction to Determinants</h3>
+      <p>从 2×2 可逆判据推进行列式定义、余子式展开定理与三角矩阵捷径。</p>
+      <span class="go">开始阅读</span>
+    </a>
+    <a class="card" href="notes/mth028-3.2-properties-of-determinants.html">
+      <span class="tag">§3.2</span>
+      <h3>Properties of Determinants</h3>
+      <p>三条行变换规则、线性性质、可逆判据与行列式运算关系，含完整例题与练习答案。</p>
+      <span class="go">开始阅读</span>
+    </a>
+  </div>
+
+  <h2 class="sec">练习</h2>
+  <div class="grid">
+    <a class="card" href="practice/mth028-practice-room.html">
+      <span class="tag">Practice Room</span>
+      <h3>交互式练习室</h3>
+      <p>按章节选择练习，自动判分并显示解析；进度保存在浏览器本地，可导出备份。</p>
+      <span class="go">进入练习室</span>
+    </a>
+  </div>
+
+  <p class="note">本页面与讲义均为个人学习整理，<strong>不包含</strong>任何课程官方课件、练习册、作业或考试材料。课程名称、教材与课件版权归西交利物浦大学及原作者所有。</p>
+
+  <footer>
+    <span>© 2026 Zhanyu Shi</span>
+    <span>·</span>
+    <a href="https://github.com/szy0387-beep/mth028-linear-algebra">GitHub 仓库</a>
+    <span>·</span>
+    <span>仅限学习参考，请勿用于商业用途</span>
+  </footer>
+
+</div>
+</body>
+</html>
