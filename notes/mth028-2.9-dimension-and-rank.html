@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTH028 §2.9 Dimension and Rank · 中文批注讲义</title>
+<style>
+  :root{
+    --ink:#1f2430; --muted:#5b6472; --line:#dde2ea; --bg:#f5f6f9; --card:#ffffff;
+    --accent:#3b5bdb; --accent-weak:#eef2ff;
+    --tip:#2b8a3e; --tip-bg:#ebfbee; --tip-line:#b2f2bb;
+    --warn:#c92a2a; --warn-bg:#fff5f5; --warn-line:#ffc9c9;
+    --link:#1971c2; --link-bg:#e7f5ff; --link-line:#a5d8ff;
+    --gold:#9c6b00; --gold-bg:#fff8e1; --gold-line:#ffe082;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; color:var(--ink); background:var(--bg); line-height:1.78;
+    font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+    font-size:15.5px;
+  }
+  header.hero{
+    background:linear-gradient(135deg,#3b5bdb 0%,#5f3dc4 70%,#7048e8 100%);
+    color:#fff; padding:42px 24px 30px;
+  }
+  header.hero .wrap{max-width:980px;margin:0 auto;}
+  header.hero h1{margin:0 0 10px;font-size:30px;letter-spacing:.5px;}
+  header.hero .sub{margin:0;opacity:.92;font-size:14.5px;line-height:1.7;}
+  header.hero .sub b{font-weight:600;}
+  .legend{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;}
+  .legend span{font-size:12.5px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);}
+  main{max-width:980px;margin:0 auto;padding:26px 20px 90px;}
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:22px 0;}
+  nav.toc h2{margin:0 0 8px;font-size:15px;color:var(--muted);letter-spacing:.08em;}
+  nav.toc a{display:inline-block;margin:3px 10px 3px 0;color:var(--accent);text-decoration:none;font-size:13.5px;padding:2px 10px;border-radius:999px;background:var(--accent-weak);}
+  nav.toc a:hover{background:#dbe4ff;}
+  section.overview{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin:18px 0 26px;}
+  section.overview h2{margin:0 0 10px;font-size:19px;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px;}
+  .card{border:1px solid var(--line);border-radius:12px;padding:12px 15px;background:#fbfcfe;}
+  .card h3{margin:0 0 6px;font-size:14.5px;color:var(--accent);}
+  .card p{margin:0;font-size:13.8px;color:var(--muted);}
+  section.slide{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:20px 24px; margin:16px 0; box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .slide-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+  .pg{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;
+    min-width:46px;height:28px;border-radius:8px;background:var(--accent);color:#fff;
+    font-weight:700;font-size:13px;letter-spacing:.06em;
+  }
+  .slide-head h2{margin:0;font-size:19.5px;}
+  .slide-head .en{color:var(--muted);font-size:13.5px;font-weight:400;}
+  .orig{
+    background:#f8f9fc;border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    padding:11px 16px;margin:10px 0;font-size:14.3px;color:#333a46;
+  }
+  .orig .lbl{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--accent);margin-bottom:3px;}
+  .note{margin:10px 0;}
+  .callout{border-radius:10px;padding:11px 16px;margin:12px 0;border:1px solid;font-size:14.3px;}
+  .callout .tag{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;margin-bottom:4px;}
+  .tip{background:var(--tip-bg);border-color:var(--tip-line);color:#1e4620;}
+  .tip .tag{color:var(--tip);}
+  .warn{background:var(--warn-bg);border-color:var(--warn-line);color:#5c1a1a;}
+  .warn .tag{color:var(--warn);}
+  .linkmem{background:var(--link-bg);border-color:var(--link-line);color:#0b3a5e;}
+  .linkmem .tag{color:var(--link);}
+  .key{background:var(--gold-bg);border-color:var(--gold-line);color:#4d3a00;}
+  .key .tag{color:var(--gold);}
+  .m{font-family:"Cambria Math",Cambria,"STIX Two Math",Georgia,serif;font-size:1.03em;}
+  .mat{
+    display:inline-block;vertical-align:middle;text-align:center;line-height:1.5;
+    border-left:2.2px solid var(--ink);border-right:2.2px solid var(--ink);
+    padding:2px 8px;margin:0 6px;font-family:"Cambria Math",Cambria,Georgia,serif;
+  }
+  .eq{display:flex;justify-content:center;align-items:center;gap:4px;margin:14px 0;font-size:16px;flex-wrap:wrap;}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px;}
+  th,td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top;}
+  th{background:#f1f3f9;font-weight:600;}
+  tr:nth-child(even) td{background:#fbfcfe;}
+  ul,ol{margin:8px 0;padding-left:24px;}
+  li{margin:3px 0;}
+  code{background:#eef1f6;border-radius:5px;padding:1px 6px;font-size:13.5px;font-family:Consolas,"Cascadia Mono",monospace;}
+  .small{font-size:13px;color:var(--muted);}
+  .badge2{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-line);margin-left:6px;vertical-align:2px;}
+  .divider{border:none;border-top:1px dashed var(--line);margin:20px 0;}
+  footer{max-width:980px;margin:0 auto;padding:0 20px 60px;color:var(--muted);font-size:13px;}
+  @media print{
+    body{background:#fff;font-size:12.5px;}
+    header.hero{background:#3b5bdb !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    section.slide{box-shadow:none;break-inside:avoid;page-break-inside:avoid;border-color:#ccc;}
+    nav.toc{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>§2.9 Dimension and Rank · 中文批注讲义</h1>
+    <p class="sub">
+      基于 Learning Mall Core 课件 <b>《MTH028 2.9.pdf》</b>（课程课件）· 共 26 页 · 逐页中文批注<br>
+      适用：WA8 第 35–41 页 §2.9 部分 · 期末复习（§2.9 属于笔试范围）
+    </p>
+    <div class="legend">
+      <span>📖 原文要点 = 幻灯片英文内容的转述</span>
+      <span>✏️ 批注 = 中文讲解与推导</span>
+      <span>🟢 考点 · 🔴 易错 · 🔵 与前章联系 · 🟡 核心结论</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<nav class="toc">
+  <h2>目录</h2>
+  <a href="#overview">本讲总览</a>
+  <a href="#p3">P3 动机</a>
+  <a href="#p4">P4 唯一表示定理</a>
+  <a href="#p5">P5 坐标与坐标向量</a>
+  <a href="#p6">P6 可视化</a>
+  <a href="#p7">P7 例：已知坐标求向量</a>
+  <a href="#p8">P8 例：坐标作为线性变换</a>
+  <a href="#p9">P9 同构</a>
+  <a href="#p11">P11 维数之问</a>
+  <a href="#p12">P12 基的性质（两条定理）</a>
+  <a href="#p13">P13 维数的定义</a>
+  <a href="#p14">P14 例：4 个参数却只有 3 维</a>
+  <a href="#p15">P15 ℝ³ 的子空间分类</a>
+  <a href="#p16">P16 例：解空间的维数</a>
+  <a href="#p17">P17 基定理 Basis Theorem</a>
+  <a href="#p18">P18 Nul A 与 Col A 的维数</a>
+  <a href="#p19">P19 秩定理</a>
+  <a href="#p20">P20 例：秩定理应用</a>
+  <a href="#p21">P21 可逆矩阵定理 I</a>
+  <a href="#p22">P22 可逆矩阵定理 II</a>
+  <a href="#p23">P23 秩与矩阵运算</a>
+  <a href="#p24">P24 例：秩不可加</a>
+  <a href="#p25">P25 秩与线性变换</a>
+  <a href="#p26">P26 总结</a>
+  <a href="#cheat">考试速查卡</a>
+  <a href="#wa8">对应 WA8 题目</a>
+</nav>
+
+<section class="overview" id="overview">
+  <h2>本讲总览：两条主线，一个守恒律</h2>
+  <p>§2.9 把前面所有“计数”升级成统一的度量体系：<b>坐标</b>解决“换基怎么翻译”，<b>维数与秩</b>解决“一个空间/一个矩阵到底有多‘大’”。</p>
+  <div class="cards">
+    <div class="card">
+      <h3>① 坐标系统（P3–P9）</h3>
+      <p>基 = 一套“坐标轴”。任何 x 在给定基下的系数唯一，系数向量 [x]<sub>ℬ</sub> 就是 x 的“坐标”。求坐标 ⇔ 解方程组 Bc = x（1.2 的老动作）。</p>
+    </div>
+    <div class="card">
+      <h3>② 维数（P11–P17）</h3>
+      <p>所有基的向量个数相同，这个常数就是 dim H。基定理：数量“正确”时，无关 ⇔ 张成 ⇔ 是基。</p>
+    </div>
+    <div class="card">
+      <h3>③ 秩与秩定理（P18–P25）</h3>
+      <p>rank A := dim Col A = 枢轴列数；nullity = dim Nul A = 自由变量数；二者满足 rank + nullity = n（n 为列数）。</p>
+    </div>
+  </div>
+  <div class="callout key">
+    <span class="tag">🟡 全讲一句话</span>
+    行化简得到枢轴与自由变量 → 枢轴数 = rank = dim Col A；自由变量数 = nullity = dim Nul A；两者相加恰好填满所有列。P12 的两条定理是“为什么维数良定义”，P19 的秩定理是“为什么两个计数互补”。
+  </div>
+</section>
+
+<!-- ================= P1 ================= -->
+<section class="slide">
+  <div class="slide-head"><span class="pg">P1</span><h2>封面 <span class="en">2.9 Dimension and Rank</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    2.9 Dimension and Rank — 课程课件封面。
+  </div>
+  <div class="note">本讲是第 2 章的收官：把“基”升级为“维数”，把“列空间/零空间”升级为“秩/零化度”，并与 2.3 的可逆矩阵定理合流。WA8 第 38–40 页的 5 道题、复习页第 41 页的判断题 16/17/20/21 都直接出自这里。</div>
+</section>
+
+<!-- ================= P2 ================= -->
+<section class="slide">
+  <div class="slide-head"><span class="pg">P2</span><h2>大纲 <span class="en">Outline</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    ① Coordinate Systems：Unique Representation Theorem；Coordinates and Coordinate Vector。
+    ② The Dimension of a Subspace：Dimension；Rank；Properties of Rank。
+  </div>
+  <div class="note">两张“地图”对应两类问题：<b>换基问题</b>（同一个向量在新坐标轴下的坐标是多少）和<b>度量问题</b>（空间/矩阵的维数、秩是多少）。</div>
+</section>
+
+<!-- ================= P3 ================= -->
+<section class="slide" id="p3">
+  <div class="slide-head"><span class="pg">P3</span><h2>动机 <span class="en">Motivation</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    由定义，基满足两个条件：它是空间的<b>张成集</b>（spanning set），且<b>线性无关</b>（linearly independent）。
+    我们希望一般的基具有和 ℝⁿ 标准基类似的性质：任意 <span class="m">x = (x₁,…,xₙ) ∈ ℝⁿ</span> 有<b>唯一</b>表达式 <span class="m">x = x₁e₁ + x₂e₂ + ⋯ + xₙeₙ</span>。
+  </div>
+  <div class="note">
+    这里的潜台词是：标准基 <span class="m">{e₁,…,eₙ}</span> 下，坐标就是 x 自己的分量。那么换成<b>任意</b>一组基 ℬ，是否也能给每个 x 配一组“新分量”？本讲回答：能，而且唯一。
+  </div>
+  <div class="callout linkmem">
+    <span class="tag">🔵 与前章联系</span>
+    基的两个条件各管一半：<b>张成</b>保证“表示存在”，<b>无关</b>保证“表示唯一”（1.7 的定义：无关 ⇔ 齐次方程只有零解，即系数被逼死）。
+  </div>
+</section>
+
+<!-- ================= P4 ================= -->
+<section class="slide" id="p4">
+  <div class="slide-head"><span class="pg">P4</span><h2>唯一表示定理 <span class="en">The Unique Representation Theorem</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    设 <span class="m">ℬ = {b₁,…,bₙ}</span> 是子空间 H 的一组基。则对每个 <span class="m">x ∈ H</span>，存在<b>唯一</b>的一组标量 <span class="m">c₁,…,cₙ</span> 使得
+  </div>
+  <div class="eq"><span class="m">x = c₁b₁ + ⋯ + cₙbₙ</span></div>
+  <div class="note">
+    <b>证明思路（两半分开看）：</b><br>
+    <b>存在性</b>：ℬ 张成 H，所以 x 可以写成 ℬ 的线性组合 —— 这是张成条件的全部含义。<br>
+    <b>唯一性</b>：若 <span class="m">x = Σcᵢbᵢ = Σdᵢbᵢ</span>，相减得 <span class="m">Σ(cᵢ−dᵢ)bᵢ = 0</span>。因 ℬ 线性无关，所有系数必为 0，即 <span class="m">cᵢ = dᵢ</span>。
+  </div>
+  <div class="callout tip">
+    <span class="tag">🟢 考点</span>
+    考试若问“为什么基的表示唯一”，标准答法就是上面这两句：张成给存在，无关给唯一。这个定理是后续“坐标”定义能成立的全部依据。
+  </div>
+</section>
+
+<!-- ================= P5 ================= -->
+<section class="slide" id="p5">
+  <div class="slide-head"><span class="pg">P5</span><h2>坐标与坐标向量 <span class="en">Coordinates and Coordinate Vector</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    设 <span class="m">ℬ = {b₁,…,bₚ}</span> 是子空间 H 的基。对每个 <span class="m">x ∈ H</span>，满足 <span class="m">x = c₁b₁ + ⋯ + cₚbₚ</span> 的权重 <span class="m">c₁,…,cₚ</span> 称为 x 相对基 ℬ 的<b>坐标</b>；向量
+  </div>
+  <div class="eq"><span class="mat">c₁<br>⋮<br>cₚ</span><span class="m"> ∈ ℝᵖ 称为 [x]<sub>ℬ</sub></span></div>
+  <div class="note">
+    两个要点：<br>
+    ① <b>[x]<sub>ℬ</sub> 是“系数”，不是 x 本身。</b>x 住在 H 里（可能有 3、4 个分量），[x]<sub>ℬ</sub> 住在 ℝᵖ 里（p = 基的个数）。<br>
+    ② 求坐标的标准操作：<b>解方程组</b> <span class="m">Bc = x</span>（B = [b₁ … bₚ]），解出的 c 就是 [x]<sub>ℬ</sub>。这本质上是 1.2 的行化简。
+  </div>
+  <div class="callout warn">
+    <span class="tag">🔴 易错</span>
+    写 [x]<sub>ℬ</sub> 时不要抄 x 的分量！[x]<sub>ℬ</sub> 的分量是“基向量各自的系数”。只有当 ℬ 恰为标准基时，两者才相同。
+  </div>
+</section>
+
+<!-- ================= P6 ================= -->
+<section class="slide" id="p6">
+  <div class="slide-head"><span class="pg">P6</span><h2>可视化 <span class="en">Visualization</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    Figure 1：ℝ³ 中平面 H 上的一套坐标系。网格由基向量 v₁、v₂ 张成，点 <span class="m">x = 2v₁ + 3v₂</span> 的坐标是 (2, 3)。
+  </div>
+  <div class="note">
+    图中的“格子”就是基向量张成的坐标网格：走到 x 需要沿 v₁ 走 2 步、沿 v₂ 走 3 步。<br>
+    <b>关键观念</b>：向量 x 本身没有变，变的只是“用哪套轴来读它的地址”。换基 = 换坐标系 = 换地址的写法，点还是那个点。
+  </div>
+</section>
+
+<!-- ================= P7 ================= -->
+<section class="slide" id="p7">
+  <div class="slide-head"><span class="pg">P7</span><h2>例：已知坐标求向量 <span class="en">Example</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    ℬ = {b₁, b₂} 是 ℝ² 的基，其中 <span class="m">b₁ = (1, 0)</span>，<span class="m">b₂ = (1, 2)</span>。已知 <span class="m">[x]<sub>ℬ</sub> = (−2, 3)</span>，求 x。
+  </div>
+  <div class="note">
+    <b>过程</b>（题目很直白，但这正是坐标的定义）：
+  </div>
+  <div class="eq"><span class="m">x = (−2)b₁ + 3b₂ = (−2)(1,0) + 3(1,2) = (−2+3, 0+6) = (1, 6)</span></div>
+  <div class="callout tip">
+    <span class="tag">🟢 方法总结</span>
+    <b>已知 [x]<sub>ℬ</sub> 求 x</b>：直接按定义做线性组合（一步乘法）。<br>
+    <b>已知 x 求 [x]<sub>ℬ</sub>：</b>解方程组 <span class="m">Bc = x</span>（WA8 §2.9 第 2 题就是这种，答案是 [x]<sub>ℬ</sub> = (3, 2)）。
+  </div>
+</section>
+
+<!-- ================= P8 ================= -->
+<section class="slide" id="p8">
+  <div class="slide-head"><span class="pg">P8</span><h2>例：把“取坐标”看成线性变换 <span class="en">Example</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    设 H 是 ℝ³ 的子空间，<span class="m">ℬ = {b₁ = (1,0,1), b₂ = (0,1,−1)}</span> 是 H 的基。求线性变换 <span class="m">T: ℝ³ → ℝ²</span>，使对 <span class="m">x ∈ H</span> 有 <span class="m">T(x) = [x]<sub>ℬ</sub></span>，并给出 T 的标准矩阵。<br>
+    答案：<span class="m">A = [1 0 0; 0 1 0]</span>（或者 <span class="m">A = [0 1 1; 1 0 −1]</span>）。
+  </div>
+  <div class="note">
+    <b>为什么两个答案都对？</b>设 <span class="m">x ∈ H</span>，则 x 可由 b₁、b₂ 表示：
+  </div>
+  <div class="eq"><span class="m">x = c₁b₁ + c₂b₂ = (c₁, c₂, c₁−c₂)</span></div>
+  <div class="note">
+    所以 <span class="m">[x]<sub>ℬ</sub> = (c₁, c₂) = (x₁, x₂)</span> —— 只需取 x 的前两个分量！于是 <span class="m">A = [1 0 0; 0 1 0]</span> 在 H 上就实现了取坐标。<br>
+    第二个矩阵 <span class="m">[0 1 1; 1 0 −1]</span>：代入 x = (c₁, c₂, c₁−c₂) 得 <span class="m">(x₂+x₃, x₁−x₃) = (c₁, c₂)</span>，同样正确。
+  </div>
+  <div class="callout warn">
+    <span class="tag">🔴 易错 / 深层理解</span>
+    标准矩阵<b>不唯一</b>——因为 T 只需在 H 上等于 [x]<sub>ℬ</sub>，H 之外的取值无关紧要。题目问的是“能否找到一个矩阵”，不是“唯一矩阵”。<br>
+    另外注意：<b>T 的定义域是 H，不是整个 ℝ³</b>；但标准矩阵定义在整个 ℝ³ 上，这是本题的微妙之处。
+  </div>
+  <div class="callout linkmem">
+    <span class="tag">🔵 与前章联系</span>
+    1.8–1.9：线性变换 T(x) = Ax 由标准矩阵唯一决定。这里反过来用：先规定 T 在 H 上的效果是“取坐标”，再找矩阵实现它。
+  </div>
+</section>
+
+<!-- ================= P9 ================= -->
+<section class="slide" id="p9">
+  <div class="slide-head"><span class="pg">P9</span><h2>同构 <span class="en">Isomorphism</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    上例中，对应 <span class="m">x ↦ [x]<sub>ℬ</sub></span> 是 H 与 ℝ² 之间的<b>一一对应</b>，且<b>保持线性组合</b>。这种对应称为<b>同构</b>（isomorphism），称 H 同构于 ℝ²。<br>
+    一般地，若 ℬ = {b₁,…,bₚ} 是 H 的基，则 x ↦ [x]<sub>ℬ</sub> 是 H 与 ℝᵖ 之间的一一对应，使 H 与 ℝᵖ“看起来一样、运作方式也一样”。<br>
+    <b>Remark</b>：第 4 章中线性变换的定义域可以是子空间乃至任意线性空间，那时 x ↦ [x]<sub>ℬ</sub> 就是一一的线性变换。
+  </div>
+  <div class="note">
+    “保持线性组合”指：<span class="m">[cu + dv]<sub>ℬ</sub> = c[u]<sub>ℬ</sub> + d[v]<sub>ℬ</sub></span>。也就是说，在 H 里做运算，和在 ℝᵖ 里用坐标做运算，结果完全对应。<br>
+    这就是为什么 3 维空间里的平面问题可以“降维”成 ℝ² 的问题：同构是保运算的翻译，不会丢失结构信息。
+  </div>
+  <div class="callout tip">
+    <span class="tag">🟢 考点</span>
+    判断题常考：“若 H 有 p 个向量的基，则 H 与 ℝᵖ 同构。”——对。同构的核心是“一一 + 保持线性组合”，而基恰好提供了这组翻译。
+  </div>
+</section>
+
+<!-- ================= P10 ================= -->
+<section class="slide">
+  <div class="slide-head"><span class="pg">P10</span><h2>大纲（第二部分） <span class="en">Outline</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    ② The Dimension of a Subspace：Dimension；Rank；Properties of Rank。
+  </div>
+  <div class="note">上半场讲完了“坐标”，下半场回答一个更基本的问题：基的向量个数 p，到底由什么决定？</div>
+</section>
+
+<!-- ================= P11 ================= -->
+<section class="slide" id="p11">
+  <div class="slide-head"><span class="pg">P11</span><h2>问题 <span class="en">Question</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    已知：若子空间 H ⊆ ℝⁿ 有一组 p 个向量的基，则 H 可以当作 ℝᵖ 来处理。现在的问题是：<b>p 只取决于 H 本身，还是取决于 H 连同所选的基？</b>
+  </div>
+  <div class="note">
+    换句话说：同一个子空间换一组基，向量个数会不会变？如果会变，“维数”就没法定义了。P12 用两条定理证明：<b>p 只由 H 决定</b>。
+  </div>
+</section>
+
+<!-- ================= P12 ================= -->
+<section class="slide" id="p12">
+  <div class="slide-head"><span class="pg">P12</span><h2>基的性质：两条定理 <span class="en">Properties of Basis</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    <b>定理 1：</b>若子空间 H 有基 ℬ = {b₁,…,bₚ}，则 H 中任何<b>多于 p 个</b>向量的集合必线性相关。<br>
+    → 于是：基是 H 中<b>最大的线性无关集</b>之一（one of the largest linearly independent sets）。<br>
+    <b>定理 2：</b>若子空间 H 有 p 个向量的基，则 H 中任何<b>少于 p 个</b>向量的集合都<b>不能张成</b> H。<br>
+    → 于是：基是 H 中<b>最小的张成集</b>之一（one of the smallest spanning sets）。
+  </div>
+  <div class="note">
+    <b>这两条定理合起来说明</b>：任何基的向量个数都被夹在同一个常数上——多于不行、少于也不行——所以所有基的个数相同，p 是 H 的内在属性。<br>
+    <b>直观理解</b>：p 是“能塞进 H 的无关向量的<b>上限</b>”，也是“能张成 H 的向量的<b>下限</b>”。
+  </div>
+  <div class="callout linkmem">
+    <span class="tag">🔵 证明思路（用到坐标向量）</span>
+    定理 1：用基把 H 中的向量翻译成 ℝᵖ 中的坐标向量；多于 p 个坐标向量在 ℝᵖ 中必相关（1.7 的“个数多于分量个数必相关”），翻译回去原集合也必相关。<br>
+    定理 2：少于 p 个向量张成 H ⇒ 它们的坐标向量张成 ℝᵖ；但 ℝᵖ 不能被少于 p 个向量张成（张成集里可删出基，而基恰好 p 个）。
+  </div>
+  <div class="callout tip">
+    <span class="tag">🟢 考点</span>
+    判断题常见说法：“H 中任何 p+1 个向量都相关”（对）；“H 中存在 p 个向量张成 H”（对，基本身）；“少于 p 个向量不可能张成 H”（对）。
+  </div>
+</section>
+
+<!-- ================= P13 ================= -->
+<section class="slide" id="p13">
+  <div class="slide-head"><span class="pg">P13</span><h2>维数的定义 <span class="en">Definition of Dimension</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    由上述两条定理：子空间虽有无穷多组基，但<b>每组基的向量个数相同</b>，与基的选择无关——这是子空间的内在特征。<br>
+    <b>定义：</b>非零子空间 H 的<b>维数</b> dim H 是 H 的任一组基中向量的个数；零子空间 {0} 的维数规定为 0。<br>
+    <b>定理：</b>设 H 是 ℝⁿ 的子空间，则 <span class="m">dim H ≤ n</span>；特别地 <span class="m">dim ℝⁿ = n</span>。
+  </div>
+  <div class="note">
+    “维数良定义”的逻辑链：P12 定理 1 说“不能超过 p” → 定理 2 说“不能少于 p” → 任何基只能恰好 p 个 → 维数存在且唯一。<br>
+    <b>dim {0} = 0</b> 是约定：零空间没有非零向量，任何“基”都是空集，个数为 0。
+  </div>
+  <div class="callout warn">
+    <span class="tag">🔴 易错</span>
+    “dim H ≤ n”里的 n 是<b>外围空间</b>的维数（H ⊆ ℝⁿ）。ℝ³ 里不可能有 4 维子空间——这直接决定了 P15 的分类只有四种。
+  </div>
+</section>
+
+<!-- ================= P14 ================= -->
+<section class="slide" id="p14">
+  <div class="slide-head"><span class="pg">P14</span><h2>例：4 个参数，维数却是 3 <span class="en">Example</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    求子空间 H 的维数：
+  </div>
+  <div class="eq"><span class="m">H = { (a−3b+6c, 5a+4d, b−2c−d, 5d) : a, b, c, d ∈ ℝ }</span></div>
+  <div class="note">
+    <b>第一步：拆成方向向量的组合。</b>把参数分离出来：
+  </div>
+  <div class="eq"><span class="m">a(1,5,0,0) + b(−3,0,1,0) + c(6,0,−2,0) + d(0,4,−1,5)</span></div>
+  <div class="note">
+    <b>第二步：找冗余。</b>注意 <span class="m">(6,0,−2,0) = −2·(−3,0,1,0)</span>——第 3 个方向向量是第 2 个的倍数，多余！删掉它，H 由剩下的 3 个向量张成。
+  </div>
+  <div class="eq"><span class="m">H = Span{ (1,5,0,0), (−3,0,1,0), (0,4,−1,5) }</span></div>
+  <div class="note">
+    <b>第三步：验证这 3 个无关</b>（把它们当列拼成 4×3 矩阵做行化简，或直接看方程）：设 <span class="m">c₁(1,5,0,0)+c₂(−3,0,1,0)+c₃(0,4,−1,5) = 0</span>。<br>
+    看第 4 分量：5c₃ = 0 ⟹ c₃ = 0；看第 3 分量：c₂ = 0；看第 2 分量：5c₁ = 0 ⟹ c₁ = 0。全部为零，故无关。<br>
+    所以 <b>dim H = 3</b>。
+  </div>
+  <div class="callout tip">
+    <span class="tag">🟢 考点（本题的核心教训）</span>
+    <b>参数个数 ≠ 维数。</b>4 个参数只说明“最多 4 个方向”，维数是其中<b>线性无关</b>的向量个数。WA8 §2.9 第 3 题（4 个向量求张成空间的维数）考的就是这个：先拼矩阵行化简，数枢轴，而不是数向量。
+  </div>
+</section>
+
+<!-- ================= P15 ================= -->
+<section class="slide" id="p15">
+  <div class="slide-head"><span class="pg">P15</span><h2>ℝ³ 的子空间（按维数分类） <span class="en">The Subspaces of ℝ³ (Classified by Dimension)</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    • <b>0 维</b>子空间：原点；• <b>1 维</b>：过原点的直线；• <b>2 维</b>：过原点的平面；• <b>3 维</b>：ℝ³ 本身。
+  </div>
+  <div class="note">
+    这张图把“维数”变成了看得见的几何量：维数就是自由方向的个数。注意所有子空间都过原点——这是 2.8 里“零向量必须在内”的几何体现。
+  </div>
+  <div class="callout linkmem">
+    <span class="tag">🔵 与前章联系</span>
+    2.8 学过：子空间必须含零向量、对加法与数乘封闭。这里补上了“分类型”的视角：ℝ³ 的子空间按维数恰好四类，不多不少。
+  </div>
+</section>
+
+<!-- ================= P16 ================= -->
+<section class="slide" id="p16">
+  <div class="slide-head"><span class="pg">P16</span><h2>例：解空间的维数 <span class="en">Example</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    对齐次线性方程组 Ax = 0，其解空间为
+  </div>
+  <div class="eq"><span class="m">{ u ∈ ℝ³ : u = s(−6,1,0) + t(0,4,1) }</span></div>
+  <div class="note">
+    第 1 章我们只知道“有无穷多解”；现在可以进一步说：<b>解空间的维数为 2</b>。理由：两个方向向量 (−6,1,0) 与 (0,4,1) 不成比例，线性无关，且通解正是它们的全部线性组合。
+  </div>
+  <div class="callout linkmem">
+    <span class="tag">🔵 与前章联系</span>
+    1.5 的“参数向量形式” x = su + tv 里的方向向量 u、v，就是 Nul A 的一组基；参数 s、t 的个数 2 就是 dim Nul A。<b>“解的自由度”现在有了正式名字：零空间维数。</b>
+  </div>
+</section>
+
+<!-- ================= P17 ================= -->
+<section class="slide" id="p17">
+  <div class="slide-head"><span class="pg">P17</span><h2>基定理 <span class="en">Properties of Dimension / The Basis Theorem</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    <b>The Basis Theorem：</b>设 H 是 ℝⁿ 的 p 维子空间。则 H 中任意恰好 p 个向量的<b>线性无关</b>集自动是 H 的基；H 中任意 p 个向量的<b>张成</b>集也自动是 H 的基。<br>
+    <b>Remark：</b>要证明一组向量是基，通常只需证明它线性无关或能张成，且向量个数“正确”。
+  </div>
+  <div class="note">
+    <b>为什么“验一半就够”？</b>因为 P12 给的数量边界：p 个无关向量已经达到无关集的上限，若还不张成就可以再加一个无关向量（p+1 个），矛盾；p 个张成向量已经压到张成集的下限，若有冗余就可以删一个只留 p−1 个仍张成，矛盾。
+  </div>
+  <div class="callout key">
+    <span class="tag">🟡 考试用法（判断题 21 的答案来源）</span>
+    当你已知 <span class="m">dim H = p</span> 且手头正好 p 个向量时，下面三个说法<b>等价</b>：<br>
+    <b>无关 ⇔ 张成 ⇔ 是基</b>。<br>
+    实际计算只需一个动作：把这 p 个向量拼成矩阵算 rank——rank = p 就是基，rank &lt; p 就不是基。
+  </div>
+  <div class="callout warn">
+    <span class="tag">🔴 易错</span>
+    ① 必须<b>恰好 p 个</b>：少于 p 个无关也张不成基；多于 p 个一定相关，绝不是基（比如 ℝ³ 里 4 个向量张成 ℝ³，但不是基）。<br>
+    ② 向量必须都在 H 里：ℝ³ 的 3 个无关向量是 ℝ³ 的基，但不是其中某个平面的基。
+  </div>
+</section>
+
+<!-- ================= P18 ================= -->
+<section class="slide" id="p18">
+  <div class="slide-head"><span class="pg">P18</span><h2>Nul A 与 Col A 的维数；秩的定义 <span class="en">The Dimensions of Nul A and Col A / Definition of Rank</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    <b>定理：</b>dim Nul A 等于方程 Ax = 0 中<b>自由变量的个数</b>；dim Col A 等于 A 的<b>枢轴列的个数</b>（也就是 Ax = 0 中基本变量的个数——备注里把“basic variables”用作同一回事的另一种说法）。<br>
+    <b>定义：</b>矩阵 A 的<b>秩</b> rank A 是 A 的列空间维数：<span class="m">rank A := dim Col A</span>。
+  </div>
+  <div class="note">
+    <b>两条都要会背、会用：</b>
+  </div>
+  <table>
+    <tr><th>量</th><th>怎么数</th><th>来源</th></tr>
+    <tr><td>dim Nul A（nullity）</td><td>Ax = 0 的<b>自由变量个数</b> = 非枢轴列数</td><td>解的参数向量形式里方向向量的个数</td></tr>
+    <tr><td>dim Col A（= rank A）</td><td><b>枢轴列个数</b> = 基本变量个数</td><td>原矩阵 A 的枢轴列构成 Col A 的基</td></tr>
+  </table>
+  <div class="callout warn">
+    <span class="tag">🔴 易错（WA8 §2.8 第 4 题的核心区分）</span>
+    <b>Col A 的基</b>取<b>原矩阵 A</b> 的枢轴列，不是行化简后矩阵的列；<br>
+    <b>Nul A 的基</b>从 RREF 的<b>参数向量形式</b>读出，不是抄任何一列。
+  </div>
+</section>
+
+<!-- ================= P19 ================= -->
+<section class="slide" id="p19">
+  <div class="slide-head"><span class="pg">P19</span><h2>秩定理 <span class="en">The Rank Theorem</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    <b>The Rank Theorem：</b>若矩阵 A 有 n <b>列</b>，则
+  </div>
+  <div class="eq"><span class="m">rank A + dim Nul A = n</span></div>
+  <div class="note">
+    <b>Remark：</b>它是 <span class="m">dim Nul A + dim Col A = n</span> 的直接推论（因为 rank A = dim Col A）。<br>
+    <b>为什么成立（一句话）</b>：每一列要么是枢轴列、要么是非枢轴列（自由变量）——两类互斥且穷尽，所以“枢轴数 + 自由变量数 = 列数”。
+  </div>
+  <div class="callout key">
+    <span class="tag">🟡 记忆</span>
+    秩定理是“列的守恒律”：n 个列，要么贡献一个枢轴方向（进 Col A），要么贡献一个自由方向（进 Nul A），总账 = n。判断“n×n 矩阵可逆”时它给出等价说法：rank = n ⇔ nullity = 0。
+  </div>
+</section>
+
+<!-- ================= P20 ================= -->
+<section class="slide" id="p20">
+  <div class="slide-head"><span class="pg">P20</span><h2>例：秩定理的应用 <span class="en">Example</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    a. 若 A 是 7×9 矩阵且零空间是 2 维的，rank A 是多少？<br>
+    b. 一个 6×9 矩阵能有两个维的零空间吗？（Answer: a. rank A = 7；b. No.）
+  </div>
+  <div class="note">
+    <b>a.</b> A 有 9 列：<span class="m">rank A = 9 − dim Nul A = 9 − 2 = 7</span>。<br>
+    <b>b.</b> 若 6×9 矩阵的零空间是 2 维，则 rank 应为 9 − 2 = 7；但 6 行的矩阵<b>秩最多为 6</b>（rank ≤ min(m, n)），矛盾。所以不可能。
+  </div>
+  <div class="callout tip">
+    <span class="tag">🟢 考点</span>
+    这类题的固定两步：① 用秩定理算出 rank；② 用 <span class="m">rank ≤ min(行数, 列数)</span> 检验是否自洽。WA8 §2.9 第 4 题（5×6 矩阵 rank 3）就是步骤 ①：dim Col A = 3，dim Nul A = 6 − 3 = 3。
+  </div>
+</section>
+
+<!-- ================= P21 ================= -->
+<section class="slide" id="p21">
+  <div class="slide-head"><span class="pg">P21</span><h2>可逆矩阵定理（第一部分） <span class="en">The Invertible Matrix Theorem</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    设 A 是 n×n 方阵，则下列命题彼此等价（对给定的 A，要么全真，要么全假）：<br>
+    a. A 可逆；<br>
+    b. A 行等价于 n×n 单位矩阵 Iₙ；<br>
+    c. A 有 n 个枢轴位置；<br>
+    d. 方程 Ax = 0 只有平凡解；<br>
+    e. A 的列构成线性无关集；<br>
+    f. 线性变换 x ↦ Ax 是一一的（one-to-one）；<br>
+    g. 对每个 b ∈ ℝⁿ，Ax = b 至少有一个解；<br>
+    h. A 的列张成 ℝⁿ；<br>
+    i. 线性变换 x ↦ Ax 把 ℝⁿ 映到 ℝⁿ 上（onto）；<br>
+    j. 存在 n×n 矩阵 C 使 CA = I；<br>
+    k. 存在 n×n 矩阵 D 使 AD = I；<br>
+    l. Aᵀ 可逆。
+  </div>
+  <div class="note">
+    <b>怎么记</b>：把 12 条分成四组——
+  </div>
+  <table>
+    <tr><th>组</th><th>陈述</th><th>语言</th></tr>
+    <tr><td>行化简组</td><td>b、c</td><td>RREF = I；n 个枢轴</td></tr>
+    <tr><td>齐次/无关组</td><td>d、e、f</td><td>只有零解；列无关；单射</td></tr>
+    <tr><td>非齐次/张成组</td><td>g、h、i</td><td>任意 b 有解；列张成 ℝⁿ；满射</td></tr>
+    <tr><td>矩阵运算组</td><td>j、k、l</td><td>左逆、右逆、转置</td></tr>
+  </table>
+  <div class="callout linkmem">
+    <span class="tag">🔵 与前章联系</span>
+    这一页是 1.4–1.9、2.2–2.3 的总复习：a–l 里的每一条都是前几章学过的“可逆”等价说法。2.9 的贡献是再补上 m–r 六条（下一页）。
+  </div>
+</section>
+
+<!-- ================= P22 ================= -->
+<section class="slide" id="p22">
+  <div class="slide-head"><span class="pg">P22</span><h2>可逆矩阵定理（第二部分，2.9 新增） <span class="en">The Invertible Matrix Theorem (Part II)</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    继续：下列命题均与“A 可逆”等价：<br>
+    m. A 的列构成 ℝⁿ 的一组<b>基</b>；<br>
+    n. Col A = ℝⁿ；<br>
+    o. dim Col A = n；<br>
+    p. rank A = n；<br>
+    q. Nul A = {0}；<br>
+    r. dim Nul A = 0。
+  </div>
+  <div class="note">
+    六条其实是三对同义反复：<br>
+    • m ⇔ h + e（张成 + 无关 = 基）——正是 P17 基定理的 p = n 情形；<br>
+    • n ⇔ o ⇔ p（列空间铺满 ⇔ 维数是 n ⇔ 秩是 n）；<br>
+    • q ⇔ d ⇔ r（零空间只有零向量 ⇔ 齐次方程只有平凡解 ⇔ nullity 为 0）。<br>
+    再配合秩定理 <span class="m">rank + nullity = n</span>：p 与 r 互为补数，知道一个就知道另一个。
+  </div>
+  <div class="callout key">
+    <span class="tag">🟡 一句话版本</span>
+    n×n 矩阵可逆 ⟺ rank = n ⟺ nullity = 0 ⟺ 列是 ℝⁿ 的基。2.9 让 2.3 那一长串定理多了一个“维数”视角的收尾。
+  </div>
+</section>
+
+<!-- ================= P23 ================= -->
+<section class="slide" id="p23">
+  <div class="slide-head"><span class="pg">P23</span><h2>秩与矩阵运算 <span class="en">Rank and Operations of Matrices</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    秩是矩阵的新运算。自然要问：若 rank A = m、rank B = n，能否知道 rank(A+B)、rank(cA)、rank(Aᵀ)、rank(AB)、rank(A⁻¹)？<br>
+    • 若 c ≠ 0：<span class="m">rank(cA) = rank A = rank(Aᵀ)</span>；<br>
+    • 若 A 可逆：<span class="m">rank(A⁻¹) = rank A</span>；<br>
+    • <span class="m">rank(AB) ≤ min{rank A, rank B}</span>。
+  </div>
+  <div class="note">
+    注意这三条的性质并不相同：cA、Aᵀ、A⁻¹ 都<b>保持</b>秩不变；乘积只会让秩<b>不增</b>。而 <b>rank(A+B) 没有一般公式</b>——下一张幻灯片用例子说明。
+  </div>
+  <div class="callout warn">
+    <span class="tag">🔴 易错</span>
+    <span class="m">rank(A + B) ≠ rank A + rank B</span>，也不等于 max/min，任何“加法公式”都是错的。P24 就是反例展示。
+  </div>
+</section>
+
+<!-- ================= P24 ================= -->
+<section class="slide" id="p24">
+  <div class="slide-head"><span class="pg">P24</span><h2>例：秩不可加 <span class="en">Example</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    设 <span class="m">A = [1 0; 0 0]</span>，<span class="m">B = [0 0; 0 1]</span>。求 rank(A+B)、rank(A+I)、rank(A+A)、rank(A+(−A))。<br>
+    答案：2，2，1，0。
+  </div>
+  <div class="note">
+    逐个算：<br>
+    • <span class="m">A + B = [1 0; 0 1] = I</span> → rank 2；<br>
+    • <span class="m">A + I = [2 0; 0 1]</span> → 两列枢轴 → rank 2；<br>
+    • <span class="m">A + A = [2 0; 0 0]</span> → rank 1；<br>
+    • <span class="m">A + (−A) = 0</span> → rank 0。
+  </div>
+  <div class="callout tip">
+    <span class="tag">🟢 教学点</span>
+    A、B 的秩都是 1，但 A+B 的秩可以是 2（相加“互补”）、1（相加“重复”）、甚至 0（正负抵消）。<b>这就是为什么 P23 只给乘积的不等式，而不给加法的公式。</b>
+  </div>
+</section>
+
+<!-- ================= P25 ================= -->
+<section class="slide" id="p25">
+  <div class="slide-head"><span class="pg">P25</span><h2>秩与线性变换 <span class="en">Rank and Linear Transformation</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    矩阵可以定义线性变换。矩阵的列空间就是线性变换的<b>值域</b>（range）。由定义，矩阵的<b>秩</b>等于线性变换值域的<b>维数</b>。
+  </div>
+  <div class="note">
+    这句话把“矩阵的秩”翻译成“变换的几何”：<span class="m">rank A = dim(range)</span>。<br>
+    与 1.9 合起来读：<b>满射</b> ⟺ range = 目标空间 ℝᵐ ⟺ Col A = ℝᵐ ⟺ rank A = m；<b>单射</b> ⟺ Nul A = {0} ⟺ nullity = 0。
+  </div>
+  <div class="callout linkmem">
+    <span class="tag">🔵 与本讲开头的呼应</span>
+    这也解释了 P9 的同构：H 到 ℝᵖ 的“取坐标”变换是一一的（nullity 0）且满的（rank p），所以是双射——一一对应正是同构的一半定义。
+  </div>
+</section>
+
+<!-- ================= P26 ================= -->
+<section class="slide" id="p26">
+  <div class="slide-head"><span class="pg">P26</span><h2>总结 <span class="en">Summary</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    • 有了空间 V 的一组基，每个 v ∈ V 都能被<b>唯一</b>地写成基向量的线性组合，权重称为<b>坐标</b>。<br>
+    • <b>维数</b>是子空间的任一组基中向量的个数；<b>秩</b>是矩阵列空间的维数。<br>
+    • 至此学过的矩阵运算：① 加法 ② 乘法 ③ 数乘 ④ 转置 ⑤ 求逆 ⑥ 秩。
+  </div>
+  <div class="note">
+    把整讲压缩成三句话：<b>坐标</b>是“换基后的地址”；<b>维数</b>是子空间的“方向数”；<b>秩</b>是矩阵列空间的“方向数”，秩定理保证它与零空间恰好互补。
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ================= 速查卡 ================= -->
+<section class="slide" id="cheat">
+  <div class="slide-head"><h2>考试速查卡 <span class="en">Cheat Sheet</span></h2></div>
+  <table>
+    <tr><th>概念</th><th>计算 / 判据</th><th>易错点</th></tr>
+    <tr><td>[x]<sub>ℬ</sub>（坐标向量）</td><td>解 <span class="m">Bc = x</span>，c 即 [x]<sub>ℬ</sub></td><td>别把 x 的分量直接抄成坐标</td></tr>
+    <tr><td>dim Nul A（nullity）</td><td>Ax = 0 的<b>自由变量数</b></td><td>不是非零行的个数</td></tr>
+    <tr><td>dim Col A（rank）</td><td><b>枢轴列数</b></td><td>基取原矩阵的枢轴列，不是 RREF 的列</td></tr>
+    <tr><td>Rank Theorem</td><td><span class="m">rank A + nullity A = n</span>（n = 列数）</td><td>n 是列数，不是行数</td></tr>
+    <tr><td>判“是基”（已知 dim H = p）</td><td>p 个向量拼矩阵算 rank：= p ⇔ 基</td><td>必须恰好 p 个且都在 H 内</td></tr>
+    <tr><td>判线性无关</td><td>每列都有枢轴 ⇔ 无关</td><td>“张成”看行枢轴，别混淆</td></tr>
+    <tr><td>可逆（n×n）</td><td>rank = n ⟺ nullity = 0 ⟺ RREF = I</td><td>—</td></tr>
+    <tr><td>秩与运算</td><td>rank cA = rank A = rank Aᵀ；rank(AB) ≤ min</td><td>rank(A+B) 无公式</td></tr>
+    <tr><td>维数上界</td><td><span class="m">dim H ≤ n</span>（H ⊆ ℝⁿ）；rank ≤ min(m, n)</td><td>ℝ³ 中无 4 维子空间</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="wa8">
+  <div class="slide-head"><h2>对应 WA8 §2.9 的题目 <span class="en">Weekly Assignment 8 Mapping</span></h2></div>
+  <table>
+    <tr><th>WA8 题号（练习册页码）</th><th>题型</th><th>对应讲义</th><th>关键动作</th></tr>
+    <tr><td>Q1（P38）</td><td>已知 [x]<sub>ℬ</sub> = (2,1)，ℬ = {(3,8),(5,1)}，求 x</td><td>P7</td><td>线性组合：x = 2b₁ + b₂ = (11,17)</td></tr>
+    <tr><td>Q2（P38）</td><td>已知 x = (14,33)，ℬ = {(2,5),(4,9)}，求 [x]<sub>ℬ</sub></td><td>P5、P7</td><td>解 Bc = x，得 [x]<sub>ℬ</sub> = (3,2)</td></tr>
+    <tr><td>Q3（P39）</td><td>求 4 个向量张成子空间的维数</td><td>P14</td><td>拼矩阵行化简，数枢轴（不是数向量！）</td></tr>
+    <tr><td>Q4（P40）</td><td>5×6 矩阵 rank 3，求 dim Col A、dim Nul A</td><td>P19、P20</td><td>6 − 3 = 3；dim Col A = rank = 3</td></tr>
+    <tr><td>Q5（P40）</td><td>构造 3×4 无零元矩阵，零空间 3 维</td><td>P18、P19</td><td>需 rank = 1；让所有列成比例且无零元</td></tr>
+    <tr><td>Review（P41）</td><td>21 道判断题</td><td>全讲</td><td>重点：#10（Nul A ⊆ ℝⁿ）、#13（基取原矩阵列）、#17（秩定理）、#21（基定理）</td></tr>
+  </table>
+</section>
+
+</main>
+
+<footer>
+  <p>制作：基于课程课件《MTH028 2.9 Dimension and Rank》（26 页）整理的中文批注版，供 MTH028 复习使用。术语与课程英文表述保持一致，考试请按英文书写。</p>
+</footer>
+
+</body>
+</html>

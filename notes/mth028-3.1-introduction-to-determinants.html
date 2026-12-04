@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTH028 §3.1 Definition of Determinants · 中文批注讲义</title>
+<style>
+  :root{
+    --ink:#1f2430; --muted:#5b6472; --line:#dde2ea; --bg:#f5f6f9; --card:#ffffff;
+    --accent:#3b5bdb; --accent-weak:#eef2ff;
+    --tip:#2b8a3e; --tip-bg:#ebfbee; --tip-line:#b2f2bb;
+    --warn:#c92a2a; --warn-bg:#fff5f5; --warn-line:#ffc9c9;
+    --link:#1971c2; --link-bg:#e7f5ff; --link-line:#a5d8ff;
+    --gold:#9c6b00; --gold-bg:#fff8e1; --gold-line:#ffe082;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; color:var(--ink); background:var(--bg); line-height:1.78;
+    font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+    font-size:15.5px;
+  }
+  header.hero{
+    background:linear-gradient(135deg,#3b5bdb 0%,#5f3dc4 70%,#7048e8 100%);
+    color:#fff; padding:42px 24px 30px;
+  }
+  header.hero .wrap{max-width:980px;margin:0 auto;}
+  header.hero h1{margin:0 0 10px;font-size:30px;letter-spacing:.5px;}
+  header.hero .sub{margin:0;opacity:.92;font-size:14.5px;line-height:1.7;}
+  header.hero .sub b{font-weight:600;}
+  .legend{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;}
+  .legend span{font-size:12.5px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);}
+  main{max-width:980px;margin:0 auto;padding:26px 20px 90px;}
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:22px 0;}
+  nav.toc h2{margin:0 0 8px;font-size:15px;color:var(--muted);letter-spacing:.08em;}
+  nav.toc a{display:inline-block;margin:3px 10px 3px 0;color:var(--accent);text-decoration:none;font-size:13.5px;padding:2px 10px;border-radius:999px;background:var(--accent-weak);}
+  nav.toc a:hover{background:#dbe4ff;}
+  section.overview{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin:18px 0 26px;}
+  section.overview h2{margin:0 0 10px;font-size:19px;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px;}
+  .card{border:1px solid var(--line);border-radius:12px;padding:12px 15px;background:#fbfcfe;}
+  .card h3{margin:0 0 6px;font-size:14.5px;color:var(--accent);}
+  .card p{margin:0;font-size:13.8px;color:var(--muted);}
+  section.slide{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:20px 24px; margin:16px 0; box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .slide-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+  .pg{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;
+    min-width:46px;height:28px;border-radius:8px;background:var(--accent);color:#fff;
+    font-weight:700;font-size:13px;letter-spacing:.06em;
+  }
+  .slide-head h2{margin:0;font-size:19.5px;}
+  .slide-head .en{color:var(--muted);font-size:13.5px;font-weight:400;}
+  .orig{
+    background:#f8f9fc;border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    padding:11px 16px;margin:10px 0;font-size:14.3px;color:#333a46;
+  }
+  .orig .lbl{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--accent);margin-bottom:3px;}
+  .note{margin:10px 0;}
+  .callout{border-radius:10px;padding:11px 16px;margin:12px 0;border:1px solid;font-size:14.3px;}
+  .callout .tag{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;margin-bottom:4px;}
+  .tip{background:var(--tip-bg);border-color:var(--tip-line);color:#1e4620;}
+  .tip .tag{color:var(--tip);}
+  .warn{background:var(--warn-bg);border-color:var(--warn-line);color:#5c1a1a;}
+  .warn .tag{color:var(--warn);}
+  .linkmem{background:var(--link-bg);border-color:var(--link-line);color:#0b3a5e;}
+  .linkmem .tag{color:var(--link);}
+  .key{background:var(--gold-bg);border-color:var(--gold-line);color:#4d3a00;}
+  .key .tag{color:var(--gold);}
+  .m{font-family:"Cambria Math",Cambria,"STIX Two Math",Georgia,serif;font-size:1.03em;}
+  .mat{
+    display:inline-block;vertical-align:middle;text-align:center;line-height:1.5;
+    border-left:2.2px solid var(--ink);border-right:2.2px solid var(--ink);
+    padding:2px 8px;margin:0 6px;font-family:"Cambria Math",Cambria,Georgia,serif;
+  }
+  .eq{display:flex;justify-content:center;align-items:center;gap:4px;margin:14px 0;font-size:16px;flex-wrap:wrap;}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px;}
+  th,td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top;}
+  th{background:#f1f3f9;font-weight:600;}
+  tr:nth-child(even) td{background:#fbfcfe;}
+  ul,ol{margin:8px 0;padding-left:24px;}
+  li{margin:3px 0;}
+  code{background:#eef1f6;border-radius:5px;padding:1px 6px;font-size:13.5px;font-family:Consolas,"Cascadia Mono",monospace;}
+  .small{font-size:13px;color:var(--muted);}
+  .badge2{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-line);margin-left:6px;vertical-align:2px;}
+  .divider{border:none;border-top:1px dashed var(--line);margin:20px 0;}
+  footer{max-width:980px;margin:0 auto;padding:0 20px 60px;color:var(--muted);font-size:13px;}
+  /* ---- 矩阵/行列式排版（3.1 新增） ---- */
+  .mwrap{display:inline-block;vertical-align:middle;margin:2px 10px;text-align:center;}
+  .mwrap table{border-collapse:collapse;display:inline-table;margin:0;width:auto;font-size:15px;}
+  .mwrap td{border:none !important;padding:1px 9px !important;text-align:center;background:transparent !important;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.6;}
+  .mx{position:relative;padding:2px 12px;}
+  .mx::before,.mx::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:1.7px solid var(--ink);}
+  .mx::before{left:0;border-right:none;}
+  .mx::after{right:0;border-left:none;}
+  .dt{padding:2px 10px;border-left:2.3px solid var(--ink);border-right:2.3px solid var(--ink);}
+  .eqrow{display:flex;justify-content:center;align-items:center;gap:4px;margin:12px 0;flex-wrap:wrap;font-size:15.5px;}
+  @media print{
+    body{background:#fff;font-size:12.5px;}
+    header.hero{background:#3b5bdb !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    section.slide{box-shadow:none;break-inside:avoid;page-break-inside:avoid;border-color:#ccc;}
+    nav.toc{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>§3.1 Definition of Determinants · 中文批注讲义</h1>
+    <p class="sub">
+      基于 Learning Mall Core 课件 <b>《MTH028 3.1.pdf》</b>（课程课件）· 16 张幻灯片逐页中文批注<br>
+      PDF 内共 19 个物理页：第 11 张幻灯片有 4 步动画分页（P11a–P11d），批注中已合并讲解<br>
+      适用：Chapter 3 练习册 §3.1（第 42–44 页）· 第 3 章起点 · 期末复习
+    </p>
+    <div class="legend">
+      <span>📖 原文要点 = 幻灯片英文内容的转述</span>
+      <span>✏️ 批注 = 中文讲解与推导</span>
+      <span>🟢 考点 · 🔴 易错 · 🔵 与前章联系 · 🟡 核心结论</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<nav class="toc">
+  <h2>目录</h2>
+  <a href="#overview">本讲总览</a>
+  <a href="#p3">P3 动机：2×2 判据</a>
+  <a href="#p4">P4 子矩阵 A<sub>ij</sub></a>
+  <a href="#p5">P5 2×2 的推导</a>
+  <a href="#p6">P6 3×3：第一次消元</a>
+  <a href="#p7">P7 3×3：第二次消元</a>
+  <a href="#p8">P8 3×3 行列式定义</a>
+  <a href="#p9">P9 一般（递归）定义</a>
+  <a href="#p10">P10 例：算出 −2</a>
+  <a href="#p11">P11 六项和三种分组（动画）</a>
+  <a href="#p12">P12 余子式 C<sub>ij</sub></a>
+  <a href="#p13">P13 主定理：任意行列展开</a>
+  <a href="#p14">P14 三角矩阵</a>
+  <a href="#p15">P15 例：三个 2×2</a>
+  <a href="#p16">P16 总结与 3.2 预告</a>
+  <a href="#cheat">考试速查卡</a>
+  <a href="#ex31">对应练习册题目</a>
+</nav>
+
+<section class="overview" id="overview">
+  <h2>本讲总览：一个数，两种算法，四级台阶</h2>
+  <p>§3.1 只做一件事：把 2×2 的 <span class="m">ad − bc</span> 推广成 n×n 的 <b>determinant（行列式）</b>。它是第 3 章的地基——3.2 研究它的性质，3.3 用它解方程、求逆矩阵、算面积体积。</p>
+  <div class="cards">
+    <div class="card">
+      <h3>① 动机与工具（P3–P4）</h3>
+      <p>2×2 已有可逆判据 <span class="m">ad − bc ≠ 0</span>。为了把“删掉一行一列”的操作说清楚，先定义子矩阵 <span class="m">A<sub>ij</sub></span>。</p>
+    </div>
+    <div class="card">
+      <h3>② 从可逆性“反推”行列式（P5–P10）</h3>
+      <p>行化简把 2×2、3×3 化成三角形：可逆 ⟺ 对角元之积 ≠ 0。把那个判据表达式命名为 <span class="m">det A</span>，再递归推广到 n 阶。</p>
+    </div>
+    <div class="card">
+      <h3>③ 余子式与展开定理（P11–P13）</h3>
+      <p><span class="m">C<sub>ij</sub> = (−1)<sup>i+j</sup> det A<sub>ij</sub></span>。P11 用四步动画证明：同一个六项和，按哪一行分组都行——这就是“沿任意行/列展开”。</p>
+    </div>
+    <div class="card">
+      <h3>④ 计算捷径与展望（P14–P16）</h3>
+      <p>三角矩阵 <span class="m">det = 主对角元之积</span>，这是最快的路；一般矩阵的出路是化到三角形（3.2 的主题）。</p>
+    </div>
+  </div>
+  <div class="callout key">
+    <span class="tag">🟡 全讲一句话</span>
+    行列式是“为可逆性量身定做的数”：<b>det A ≠ 0 ⟺ A 可逆</b>（2×2 本讲已验证，n×n 将在 3.2 完成）。本讲给的两种算法——按定义递归展开、按余子式沿零最多的行/列展开——都只是“把同一个数算出来”的不同路径。
+  </div>
+</section>
+
+<!-- ================= P1 ================= -->
+<section class="slide">
+  <div class="slide-head"><span class="pg">P1</span><h2>封面 <span class="en">3.1 Definition of Determinants</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    3.1 Definition of Determinants — 课程课件封面。
+  </div>
+  <div class="note">第 3 章从这里开始。中文“行列式”的“行 / 列”二字正好对应它的核心性质：对行成立的性质对列也成立——P13 的展开定理就是第一个例子。本讲只管“定义与怎么算”，性质留到 3.2。</div>
+</section>
+
+<!-- ================= P2 ================= -->
+<section class="slide">
+  <div class="slide-head"><span class="pg">P2</span><h2>大纲 <span class="en">Outline</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    ① Determinants: Definition —— Definition；Alternative Definition；Calculation of Specific Matrices。
+  </div>
+  <div class="note">
+    三个小标题对应三条路线：<br>
+    • <b>Definition</b>：递归定义（P9）；<br>
+    • <b>Alternative Definition</b>：余子式 + 沿任意行列展开（P11–P13）；<br>
+    • <b>Calculation of Specific Matrices</b>：三角矩阵与具体例子（P14–P15）。
+  </div>
+</section>
+
+<!-- ================= P3 ================= -->
+<section class="slide" id="p3">
+  <div class="slide-head"><span class="pg">P3</span><h2>动机：2×2 的可逆判据 <span class="en">Motivation</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    第 2 章最重要的结果之一是判断矩阵可逆的方法。对 2×2 矩阵：
+    <span class="mwrap mx"><table><tr><td>a</td><td>b</td></tr><tr><td>c</td><td>d</td></tr></table></span>
+    <b>可逆 ⟺ <span class="m">ad − bc ≠ 0</span></b>。并且
+    <span class="m">A<sup>−1</sup> = <span style="white-space:nowrap">1/(ad − bc)</span></span>
+    <span class="mwrap mx"><table><tr><td>d</td><td>−b</td></tr><tr><td>−c</td><td>a</td></tr></table></span>。
+    我们把 <span class="m">ad − bc</span> 称为 A 的 <b>determinant（行列式）</b>。这显然是判断 A 可逆最简单的方法。我们希望 n×n 矩阵也有同样的概念。
+  </div>
+  <div class="note">
+    注意逻辑顺序：det 不是先有定义再找用途，而是先有“2×2 可逆判据”，再把这个数推广。<br>
+    2×2 的行列式同时出现在两个地方：<b>判据</b>（是否为 0）和<b>逆矩阵公式的分母</b>。这暗示了 3.3 的 <span class="m">A<sup>−1</sup> = adj(A)/det A</span>。
+  </div>
+  <div class="callout linkmem">
+    <span class="tag">🔵 与前章联系</span>
+    2.2 的逆矩阵公式 + 2.3 的可逆矩阵定理。2×2 的 <span class="m">ad − bc</span> 是“det A ≠ 0”的最初版本；3.2 会把它升级成 n×n 完整版，并可逆矩阵定理里再添一条：<b>det A ≠ 0</b>。
+  </div>
+</section>
+
+<!-- ================= P4 ================= -->
+<section class="slide" id="p4">
+  <div class="slide-head"><span class="pg">P4</span><h2>子矩阵 <span class="en">Submatrices</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    <b>Definition.</b> 对 <span class="m">A = [a<sub>ij</sub>]<sub>n×n</sub></span>，<span class="m">A<sub>ij</sub></span> 表示删去第 i 行和第 j 列后得到的 <b>submatrix（子矩阵）</b>。<br>
+    例：
+    <span class="m">A =</span>
+    <span class="mwrap mx"><table><tr><td>1</td><td>5</td><td>0</td></tr><tr><td>2</td><td>4</td><td>−1</td></tr><tr><td>0</td><td>−2</td><td>0</td></tr></table></span>，
+    <span class="m">A<sub>13</sub> =</span>
+    <span class="mwrap mx"><table><tr><td>2</td><td>4</td></tr><tr><td>0</td><td>−2</td></tr></table></span>，
+    <span class="m">A<sub>32</sub> =</span>
+    <span class="mwrap mx"><table><tr><td>1</td><td>0</td></tr><tr><td>2</td><td>−1</td></tr></table></span>。
+  </div>
+  <div class="note">
+    • <span class="m">A<sub>ij</sub></span> 是 <span class="m">(n−1)×(n−1)</span> 矩阵，<b>不是数</b>。区分 <span class="m">a<sub>ij</sub></span>（小写 = 元素）与 <span class="m">A<sub>ij</sub></span>（大写 = 子矩阵）。<br>
+    • 动手核对 <span class="m">A<sub>13</sub></span>：删第 1 行 (1, 5, 0) 和第 3 列，剩下
+    <span class="mwrap mx"><table><tr><td>2</td><td>4</td></tr><tr><td>0</td><td>−2</td></tr></table></span> ✓。
+    <span class="m">A<sub>32</sub></span>：删第 3 行和第 2 列，剩下
+    <span class="mwrap mx"><table><tr><td>1</td><td>0</td></tr><tr><td>2</td><td>−1</td></tr></table></span> ✓。<br>
+    • 下标顺序永远是“<b>先行后列</b>”：A<sub>32</sub> 删的是第 3 行第 2 列，不是第 2 行第 3 列。
+  </div>
+  <div class="callout tip">
+    <span class="tag">🟢 考点</span>
+    给出 A，要求写出某个 A<sub>ij</sub> 或某个余子式 C<sub>ij</sub>。最稳的办法：先在原矩阵上用笔划掉那一行、那一列，再照抄剩下的元素。
+  </div>
+</section>
+
+<!-- ================= P5 ================= -->
+<section class="slide" id="p5">
+  <div class="slide-head"><span class="pg">P5</span><h2>思路：2×2 矩阵的推导 <span class="en">Idea: Invertible 2×2 Matrices</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    对 2×2 矩阵
+    <span class="mwrap mx"><table><tr><td>a<sub>11</sub></td><td>a<sub>12</sub></td></tr><tr><td>a<sub>21</sub></td><td>a<sub>22</sub></td></tr></table></span>，
+    可设 <span class="m">a<sub>11</sub> ≠ 0</span>。由初等行变换，
+    <div class="eqrow"><span class="m">A →</span>
+      <span class="mwrap mx"><table><tr><td>a<sub>11</sub></td><td>a<sub>12</sub></td></tr><tr><td>0</td><td>a<sub>22</sub> − a<sub>21</sub>a<sub>12</sub>/a<sub>11</sub></td></tr></table></span>
+    </div>
+    它可逆 ⟺ <span class="m">(a<sub>11</sub>a<sub>22</sub> − a<sub>21</sub>a<sub>12</sub>)/a<sub>11</sub> ≠ 0</span>，即 <span class="m">det A = a<sub>11</sub>a<sub>22</sub> − a<sub>21</sub>a<sub>12</sub> ≠ 0</span>。<br>
+    <b>Remark.</b> 这里 <span class="m">(a<sub>22</sub>) = A<sub>11</sub></span>，<span class="m">(a<sub>21</sub>) = A<sub>12</sub></span>，<span class="m">(a<sub>12</sub>) = A<sub>21</sub></span>，<span class="m">(a<sub>11</sub>) = A<sub>22</sub></span>。所以
+    <span class="m">det A = a<sub>11</sub> det A<sub>11</sub> − a<sub>12</sub> det A<sub>12</sub> = a<sub>22</sub> det A<sub>22</sub> − a<sub>21</sub> det A<sub>21</sub></span>。
+  </div>
+  <div class="note">
+    • 推导细节：做行变换 <span class="m">R<sub>2</sub> ← R<sub>2</sub> − (a<sub>21</sub>/a<sub>11</sub>)R<sub>1</sub></span>。三角矩阵可逆 ⟺ 对角元全非零（2.3）；<span class="m">a<sub>11</sub> ≠ 0</span> 是假设，所以只需右下那个数 ≠ 0；两边乘 <span class="m">a<sub>11</sub></span> 得 <span class="m">a<sub>11</sub>a<sub>22</sub> − a<sub>21</sub>a<sub>12</sub> ≠ 0</span>。<br>
+    • 若 <span class="m">a<sub>11</sub> = 0</span>：换一行即可（2×2 可直接验证公式仍然成立）。<br>
+    • Remark 是重点：<span class="m">A<sub>11</sub> = [a<sub>22</sub>]</span>、<span class="m">A<sub>12</sub> = [a<sub>21</sub>]</span>、<span class="m">A<sub>21</sub> = [a<sub>12</sub>]</span>、<span class="m">A<sub>22</sub> = [a<sub>11</sub>]</span> 都是 1×1 子矩阵，而 <span class="m">det[a] = a</span>。于是
+    <div class="eqrow"><span class="m">det A = a<sub>11</sub>·det A<sub>11</sub> − a<sub>12</sub>·det A<sub>12</sub></span><span class="m">（沿第 1 行）</span></div>
+    <div class="eqrow"><span class="m">det A = a<sub>22</sub>·det A<sub>22</sub> − a<sub>21</sub>·det A<sub>21</sub></span><span class="m">（沿第 1 列）</span></div>
+    两种写法给出同一个数——这就是 P13“沿任意行/列展开”的最早雏形。
+  </div>
+  <div class="callout key">
+    <span class="tag">🟡 必背</span>
+    <span class="m">2×2：det</span>
+    <span class="mwrap mx"><table><tr><td>a</td><td>b</td></tr><tr><td>c</td><td>d</td></tr></table></span>
+    <span class="m">= ad − bc</span>。口诀“主对角积 − 副对角积”，顺序不能反（反了差一个负号）。
+  </div>
+</section>
+
+<!-- ================= P6 ================= -->
+<section class="slide" id="p6">
+  <div class="slide-head"><span class="pg">P6</span><h2>动机：3×3 的第一次消元 <span class="en">Motivation: Invertible 3×3 Matrices</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    对 3×3 矩阵 <span class="m">A</span>，行变换后
+    <div class="eqrow"><span class="m">A =</span>
+      <span class="mwrap mx"><table><tr><td>a<sub>11</sub></td><td>a<sub>12</sub></td><td>a<sub>13</sub></td></tr><tr><td>a<sub>21</sub></td><td>a<sub>22</sub></td><td>a<sub>23</sub></td></tr><tr><td>a<sub>31</sub></td><td>a<sub>32</sub></td><td>a<sub>33</sub></td></tr></table></span>
+      <span class="m">→</span>
+      <span class="mwrap mx"><table><tr><td>a<sub>11</sub></td><td>a<sub>12</sub></td><td>a<sub>13</sub></td></tr><tr><td>0</td><td>a<sub>11</sub>a<sub>22</sub> − a<sub>21</sub>a<sub>12</sub></td><td>a<sub>11</sub>a<sub>23</sub> − a<sub>21</sub>a<sub>13</sub></td></tr><tr><td>0</td><td>a<sub>11</sub>a<sub>32</sub> − a<sub>31</sub>a<sub>12</sub></td><td>a<sub>11</sub>a<sub>33</sub> − a<sub>31</sub>a<sub>13</sub></td></tr></table></span>
+    </div>
+    <div class="eqrow"><span class="m">=</span>
+      <span class="mwrap mx"><table><tr><td>a<sub>11</sub></td><td>a<sub>12</sub></td><td>a<sub>13</sub></td></tr><tr><td>0</td><td>det A<sub>33</sub></td><td>det A<sub>32</sub></td></tr><tr><td>0</td><td>det A<sub>23</sub></td><td>det A<sub>22</sub></td></tr></table></span>
+    </div>
+    可设 <span class="m">det A<sub>33</sub> ≠ 0</span>。
+  </div>
+  <div class="note">
+    • 操作：<span class="m">R<sub>2</sub> ← R<sub>2</sub> − (a<sub>21</sub>/a<sub>11</sub>)R<sub>1</sub></span>，<span class="m">R<sub>3</sub> ← R<sub>3</sub> − (a<sub>31</sub>/a<sub>11</sub>)R<sub>1</sub></span>，先把第 1 列清零。默认 <span class="m">a<sub>11</sub> ≠ 0</span>（必要时先换行）。<br>
+    • 四个 2×2 块恰好是四个子矩阵的行列式：
+    <div class="eqrow"><span class="m">det A<sub>33</sub> = a<sub>11</sub>a<sub>22</sub> − a<sub>21</sub>a<sub>12</sub></span>（删第 3 行第 3 列 = 左上角）</div>
+    <div class="eqrow"><span class="m">det A<sub>32</sub> = a<sub>11</sub>a<sub>23</sub> − a<sub>21</sub>a<sub>13</sub></span>（删第 3 行第 2 列）</div>
+    <div class="eqrow"><span class="m">det A<sub>23</sub> = a<sub>11</sub>a<sub>32</sub> − a<sub>31</sub>a<sub>12</sub></span>（删第 2 行第 3 列）</div>
+    <div class="eqrow"><span class="m">det A<sub>22</sub> = a<sub>11</sub>a<sub>33</sub> − a<sub>31</sub>a<sub>13</sub></span>（删第 2 行第 2 列）</div>
+    • 假设 <span class="m">det A<sub>33</sub> ≠ 0</span>，是为了下一步能拿它当枢轴继续消元。
+  </div>
+  <div class="callout tip">
+    <span class="tag">🟢 读法提示</span>
+    别被下标吓到：<span class="m">A<sub>33</sub></span> 是“删掉第 3 行第 3 列”，剩下的正好是左上角 2×2；<span class="m">A<sub>32</sub></span>、<span class="m">A<sub>23</sub></span>、<span class="m">A<sub>22</sub></span> 各对应右下角 2×2 中不同的 2×2。在纸上画个 3×3 方阵、逐一划掉行列，一分钟就看清了。
+  </div>
+</section>
+
+<!-- ================= P7 ================= -->
+<section class="slide" id="p7">
+  <div class="slide-head"><span class="pg">P7</span><h2>动机：3×3 的第二次消元 <span class="en">Motivation: Invertible 3×3 Matrices</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    再做初等行变换：
+    <div class="eqrow">
+      <span class="mwrap mx"><table><tr><td>a<sub>11</sub></td><td>a<sub>12</sub></td><td>a<sub>13</sub></td></tr><tr><td>0</td><td>det A<sub>33</sub></td><td>det A<sub>32</sub></td></tr><tr><td>0</td><td>0</td><td><span style="white-space:nowrap">(det A<sub>33</sub> det A<sub>22</sub> − det A<sub>32</sub> det A<sub>23</sub>)/det A<sub>33</sub></span></td></tr></table></span>
+    </div>
+    而
+    <div class="eqrow"><span class="m">det A<sub>33</sub> det A<sub>22</sub> − det A<sub>32</sub> det A<sub>23</sub> = a<sub>11</sub>(a<sub>11</sub> det A<sub>11</sub> − a<sub>12</sub> det A<sub>12</sub> + a<sub>13</sub> det A<sub>13</sub>)</span></div>
+    矩阵 A 可逆 ⟺ <span class="m">a<sub>11</sub>(a<sub>11</sub> det A<sub>11</sub> − a<sub>12</sub> det A<sub>12</sub> + a<sub>13</sub> det A<sub>13</sub>) ≠ 0</span>。
+  </div>
+  <div class="note">
+    • 第二步：<span class="m">R<sub>3</sub> ← R<sub>3</sub> − (det A<sub>23</sub>/det A<sub>33</sub>)·R<sub>2</sub></span>，把 (3, 2) 位置清零。<br>
+    • 三角形可逆 ⟺ 三个对角元都非零。<span class="m">a<sub>11</sub> ≠ 0</span>、<span class="m">det A<sub>33</sub> ≠ 0</span> 已假设，所以只剩 (3, 3) 元 ≠ 0 这一条。<br>
+    • 关键恒等式：<span class="m">det A<sub>33</sub> det A<sub>22</sub> − det A<sub>32</sub> det A<sub>23</sub> = a<sub>11</sub>(a<sub>11</sub> det A<sub>11</sub> − a<sub>12</sub> det A<sub>12</sub> + a<sub>13</sub> det A<sub>13</sub>)</span>。<br>
+    记忆法：左边是“2×2 元构成的 2×2 行列式”，展开后提出公因子 <span class="m">a<sub>11</sub></span>，括号里正是三个 2×2 子行列式的交替和。<br>
+    • 于是（因 <span class="m">a<sub>11</sub> ≠ 0</span>）A 可逆 ⟺ <span class="m">a<sub>11</sub> det A<sub>11</sub> − a<sub>12</sub> det A<sub>12</sub> + a<sub>13</sub> det A<sub>13</sub> ≠ 0</span>。
+  </div>
+  <div class="callout warn">
+    <span class="tag">🔴 易错</span>
+    别只看结论跳过推导。整个推导只用了两件事：<b>三角形矩阵可逆 ⟺ 对角元全非零</b>，以及<b>初等行变换不改变可逆性</b>。两条都来自第 1、2 章，没有新东西——难看的只是代数式。
+  </div>
+</section>
+
+<!-- ================= P8 ================= -->
+<section class="slide" id="p8">
+  <div class="slide-head"><span class="pg">P8</span><h2>3×3 行列式的定义出台 <span class="en">Motivation: Invertible 3×3 Matrices</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    因 <span class="m">a<sub>11</sub> ≠ 0</span>，A 可逆 ⟺ <span class="m">a<sub>11</sub> det A<sub>11</sub> − a<sub>12</sub> det A<sub>12</sub> + a<sub>13</sub> det A<sub>13</sub> ≠ 0</span>。<br>
+    自然会想把 3×3 矩阵 A 的行列式定义为 <span class="m">a<sub>11</sub> det A<sub>11</sub> − a<sub>12</sub> det A<sub>12</sub> + a<sub>13</sub> det A<sub>13</sub></span>。
+  </div>
+  <div class="note">
+    这就是“定义”的来历：<b>先有“可逆 ⟺ 某表达式 ≠ 0”，再把那个表达式命名为 det A。</b><br>
+    三项的符号是 <span class="m">+ − +</span>，对应 <span class="m">j = 1, 2, 3</span> 的 <span class="m">(−1)<sup>1+j</sup></span>。结构：<span class="m">a<sub>1j</sub></span> 乘上“删掉它所在行、列后的 2×2 行列式”。这个模式马上推广到 n 阶。
+  </div>
+  <div class="callout key">
+    <span class="tag">🟡 记住这个形状</span>
+    <span class="m">det A = a<sub>11</sub>·det A<sub>11</sub> − a<sub>12</sub>·det A<sub>12</sub> + a<sub>13</sub>·det A<sub>13</sub></span>（沿第一行“展开”）。
+  </div>
+</section>
+
+<!-- ================= P9 ================= -->
+<section class="slide" id="p9">
+  <div class="slide-head"><span class="pg">P9</span><h2>一般情形：递归定义 <span class="en">General Case</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    现在可以给出行列式的递归定义。对 <span class="m">n ≥ 2</span>，n×n 矩阵 <span class="m">A = [a<sub>ij</sub>]</span> 的<b>行列式</b>是 n 个形如 <span class="m">±a<sub>1j</sub> det A<sub>1j</sub></span> 的项之和，正负号交替，元素取自第一行：
+    <div class="eqrow"><span class="m">det A = a<sub>11</sub> det A<sub>11</sub> − a<sub>12</sub> det A<sub>12</sub> + ⋯ + (−1)<sup>1+n</sup> a<sub>1n</sub> det A<sub>1n</sub></span></div>
+    <div class="eqrow"><span class="m">= Σ<sub>j=1..n</sub> (−1)<sup>1+j</sup> a<sub>1j</sub> det A<sub>1j</sub></span></div>
+    <b>Remark.</b> 若 <span class="m">A = [a]</span> 是 1×1 矩阵，则 <span class="m">det A = a</span>。
+  </div>
+  <div class="note">
+    • <b>Recursive（递归）</b>：n 阶 → (n−1) 阶，一直降到 1×1 的基例 <span class="m">det[a] = a</span>。这也叫“按第一行的 cofactor expansion”。<br>
+    • 数一数计算量：3×3 要 3 个 2×2；4×4 要 4 个 3×3 → 4×3 = 12 个 2×2；n 阶约 n! 量级。这就是 P16 说“按定义算很复杂”的原因，也是为什么需要 P14 的三角捷径和 3.2 的行变换法。<br>
+    • 符号规律：位置 <span class="m">(1, j)</span> 的符号是 <span class="m">(−1)<sup>1+j</sup></span>，即 +, −, +, −, …
+  </div>
+  <div class="callout tip">
+    <span class="tag">🟢 书写建议</span>
+    考试时把 <span class="m">(−1)<sup>1+j</sup></span> 显式写出来再代入，比硬背符号不容易错。
+  </div>
+</section>
+
+<!-- ================= P10 ================= -->
+<section class="slide" id="p10">
+  <div class="slide-head"><span class="pg">P10</span><h2>例：计算 3×3 行列式 <span class="en">Example</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    计算
+    <span class="m">A =</span>
+    <span class="mwrap dt"><table><tr><td>1</td><td>5</td><td>0</td></tr><tr><td>2</td><td>4</td><td>−1</td></tr><tr><td>0</td><td>−2</td><td>0</td></tr></table></span>
+    的行列式。<b>答案：det(A) = −2。</b>
+  </div>
+  <div class="note">
+    <b>方法一（按第 1 行展开）</b>：
+    <div class="eqrow"><span class="m">det A = 1·det</span>
+      <span class="mwrap dt"><table><tr><td>4</td><td>−1</td></tr><tr><td>−2</td><td>0</td></tr></table></span>
+      <span class="m">− 5·det</span>
+      <span class="mwrap dt"><table><tr><td>2</td><td>−1</td></tr><tr><td>0</td><td>0</td></tr></table></span>
+      <span class="m">+ 0·det</span>
+      <span class="mwrap dt"><table><tr><td>2</td><td>4</td></tr><tr><td>0</td><td>−2</td></tr></table></span>
+    </div>
+    <div class="eqrow"><span class="m">= 1·(4·0 − (−1)(−2)) − 5·(2·0 − (−1)·0) + 0 = (0 − 2) − 0 = −2</span></div>
+    <b>方法二（更聪明：第 3 行有两个 0，沿第 3 行展开）</b>：
+    <div class="eqrow"><span class="m">det A = 0·C<sub>31</sub> + (−2)·C<sub>32</sub> + 0·C<sub>33</sub> = (−2)·(−1)<sup>3+2</sup>·det A<sub>32</sub></span></div>
+    <div class="eqrow"><span class="m">= (−2)(−1)·det</span>
+      <span class="mwrap dt"><table><tr><td>1</td><td>0</td></tr><tr><td>2</td><td>−1</td></tr></table></span>
+      <span class="m">= 2·(1·(−1) − 0·2) = −2</span>
+    </div>
+  </div>
+  <div class="callout tip">
+    <span class="tag">🟢 考试习惯</span>
+    同一个矩阵，展开行选得好，计算量从 2 个 2×2 降到 1 个。动笔前先扫一遍<b>哪一行/哪一列零最多</b>。
+  </div>
+</section>
+
+<!-- ================= P11 ================= -->
+<section class="slide" id="p11">
+  <div class="slide-head"><span class="pg">P11</span><h2>沿行展开：六项和的三种分组 <span class="en">Cofactor Expansion across the Rows</span> <span class="badge2">4 步动画</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    3×3 矩阵 A 可逆 ⟺ <span class="m">a<sub>11</sub>(a<sub>11</sub> det A<sub>11</sub> − a<sub>12</sub> det A<sub>12</sub> + a<sub>13</sub> det A<sub>13</sub>) ≠ 0</span>。由定义，
+    <div class="eqrow"><span class="m">det(A) = a<sub>11</sub> det A<sub>11</sub> + a<sub>12</sub>(−det A<sub>12</sub>) + a<sub>13</sub> det A<sub>13</sub></span></div>
+    <div class="eqrow"><span class="m">= a<sub>11</sub>a<sub>22</sub>a<sub>33</sub> − a<sub>12</sub>a<sub>21</sub>a<sub>33</sub> + a<sub>13</sub>a<sub>21</sub>a<sub>32</sub> − a<sub>11</sub>a<sub>23</sub>a<sub>32</sub> + a<sub>12</sub>a<sub>23</sub>a<sub>31</sub> − a<sub>13</sub>a<sub>22</sub>a<sub>31</sub></span></div>
+    重新按第 2 行分组：
+    <div class="eqrow"><span class="m">= −a<sub>21</sub>a<sub>12</sub>a<sub>33</sub> + a<sub>22</sub>a<sub>11</sub>a<sub>33</sub> − a<sub>23</sub>a<sub>11</sub>a<sub>32</sub> + a<sub>21</sub>a<sub>13</sub>a<sub>32</sub> − a<sub>22</sub>a<sub>13</sub>a<sub>31</sub> + a<sub>23</sub>a<sub>12</sub>a<sub>31</sub></span></div>
+    <div class="eqrow"><span class="m">= a<sub>21</sub>(−det A<sub>21</sub>) + a<sub>22</sub> det A<sub>22</sub> + a<sub>23</sub>(−det A<sub>23</sub>)</span></div>
+    再按第 3 行分组：
+    <div class="eqrow"><span class="m">= a<sub>31</sub>a<sub>12</sub>a<sub>23</sub> − a<sub>32</sub>a<sub>11</sub>a<sub>23</sub> + a<sub>33</sub>a<sub>11</sub>a<sub>22</sub> − a<sub>31</sub>a<sub>13</sub>a<sub>22</sub> + a<sub>32</sub>a<sub>13</sub>a<sub>21</sub> − a<sub>33</sub>a<sub>12</sub>a<sub>21</sub></span></div>
+    <div class="eqrow"><span class="m">= a<sub>31</sub> det A<sub>31</sub> + a<sub>32</sub>(−det A<sub>32</sub>) + a<sub>33</sub> det A<sub>33</sub></span></div>
+  </div>
+  <div class="note">
+    这一页是全讲最核心的一页（原 PPT 用了 4 步动画逐层展开）。它证明的事情一句话就能说完：<br>
+    <b>同一个六项和，可以按第 1 行、第 2 行、第 3 行三种方式分组，每组都是“a<sub>ij</sub> ×（删行删列后的 2×2 行列式）× 符号”。</b>
+  </div>
+  <table>
+    <tr><th>分组方式</th><th>结果</th><th>符号模式</th></tr>
+    <tr><td>沿第 1 行</td><td><span class="m">a<sub>11</sub> det A<sub>11</sub> − a<sub>12</sub> det A<sub>12</sub> + a<sub>13</sub> det A<sub>13</sub></span></td><td>+ − +</td></tr>
+    <tr><td>沿第 2 行</td><td><span class="m">a<sub>21</sub>(−det A<sub>21</sub>) + a<sub>22</sub> det A<sub>22</sub> + a<sub>23</sub>(−det A<sub>23</sub>)</span></td><td>− + −</td></tr>
+    <tr><td>沿第 3 行</td><td><span class="m">a<sub>31</sub> det A<sub>31</sub> + a<sub>32</sub>(−det A<sub>32</sub>) + a<sub>33</sub> det A<sub>33</sub></span></td><td>+ − +</td></tr>
+  </table>
+  <div class="note">
+    • 所以“沿任意一行展开”<b>不是新公式</b>，只是同一个和的另一种分组。P13 把它升级成定理，并补上“列”的版本。<br>
+    • 六项的符号本质由 3 个元素的排列奇偶性决定（进阶课里的 Leibniz 公式），本课不要求，但你可以借此理解为什么恰好是这 6 项、这些符号。<br>
+    • 观察表中符号：<span class="m">(2,1)</span> 是 −、<span class="m">(2,2)</span> 是 +、<span class="m">(2,3)</span> 是 −；<span class="m">(3,1)</span> +、<span class="m">(3,2)</span> −、<span class="m">(3,3)</span> +。就是棋盘格。
+  </div>
+  <div class="callout key">
+    <span class="tag">🟡 棋盘格符号 (−1)<sup>i+j</sup></span>
+    <span class="mwrap mx"><table><tr><td>+</td><td>−</td><td>+</td></tr><tr><td>−</td><td>+</td><td>−</td></tr><tr><td>+</td><td>−</td><td>+</td></tr></table></span>
+    记不住就从左上角 + 开始交替走。
+  </div>
+</section>
+
+<!-- ================= P12 ================= -->
+<section class="slide" id="p12">
+  <div class="slide-head"><span class="pg">P12</span><h2>余子式（cofactor）的定义 <span class="en">Cofactor</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    <b>Definition.</b> 给定矩阵 A，A 的 <b>(i, j)-cofactor（余子式）</b>是
+    <div class="eqrow"><span class="m">C<sub>ij</sub> = (−1)<sup>i+j</sup> det A<sub>ij</sub></span></div>
+    其中 <span class="m">A<sub>ij</sub></span> 是对应的子矩阵。于是
+    <div class="eqrow"><span class="m">det A = Σ<sub>j=1..n</sub> a<sub>1j</sub>C<sub>1j</sub></span></div>
+  </div>
+  <div class="note">
+    • 拆开看：cofactor = <b>符号 × 子行列式</b>。有些教材把 <span class="m">det A<sub>ij</sub></span> 叫 minor（余子式）、把带符号的 <span class="m">C<sub>ij</sub></span> 叫 cofactor（代数余子式）；本课直接用 cofactor 指带符号的版本。<br>
+    • 三件套练熟：① 划掉第 i 行第 j 列 → <span class="m">A<sub>ij</sub></span>；② 算 <span class="m">det A<sub>ij</sub></span>；③ 乘 <span class="m">(−1)<sup>i+j</sup></span>。<br>
+    • <span class="m">det A = Σ a<sub>1j</sub>C<sub>1j</sub></span> 只是把 P9 的公式用 C 记号重写：<span class="m">a<sub>1j</sub>(−1)<sup>1+j</sup> det A<sub>1j</sub> = a<sub>1j</sub>C<sub>1j</sub></span>。
+  </div>
+  <div class="callout warn">
+    <span class="tag">🔴 易错</span>
+    <span class="m">C<sub>ij</sub></span> 与 <span class="m">det A<sub>ij</sub></span> 差一个符号。最常见错误：算完 2×2 直接乘 <span class="m">a<sub>ij</sub></span>，忘了 <span class="m">(−1)<sup>i+j</sup></span>。
+  </div>
+</section>
+
+<!-- ================= P13 ================= -->
+<section class="slide" id="p13">
+  <div class="slide-head"><span class="pg">P13</span><h2>主定理：沿任意一行或任意一列展开 <span class="en">Cofactor Expansion across the Rows</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    <b>Main Theorem.</b> n×n 矩阵 A 的行列式可沿<b>任意一行</b>展开，也可沿<b>任意一列</b>展开。沿第 i 行展开（用余子式）：
+    <div class="eqrow"><span class="m">det A = a<sub>i1</sub>C<sub>i1</sub> + a<sub>i2</sub>C<sub>i2</sub> + ⋯ + a<sub>in</sub>C<sub>in</sub></span></div>
+    这是“按行展开”；对列有完全平行的结论。
+  </div>
+  <div class="note">
+    • 两个自由度：选哪一行 / 选哪一列，共 2n 种展开方式，全部给出同一个数。<br>
+    • 列版本：<span class="m">det A = a<sub>1j</sub>C<sub>1j</sub> + a<sub>2j</sub>C<sub>2j</sub> + ⋯ + a<sub>nj</sub>C<sub>nj</sub></span>（固定第 j 列）。<br>
+    • 使用策略：选<b>零最多</b>的行或列；若某行/列只有一个非零元，只需算一个 (n−1) 阶行列式。<br>
+    • 为什么成立：P11 已对 3×3 验证“三种分组同一个和”；一般 n 阶用归纳法证明（本课不要求会证，要求会用）。
+  </div>
+  <div class="callout tip">
+    <span class="tag">🟢 考点</span>
+    判断题常考“沿任意行/列展开都得到相同的值”——正确，这是定理，不是巧合。<br>
+    计算题的标准起手式：<b>先找零最多的行或列，再展开。</b>
+  </div>
+  <div class="callout warn">
+    <span class="tag">🔴 易错</span>
+    沿第 i 行展开时，必须用<b>第 i 行的元素</b>配<b>第 i 行的余子式</b>：<span class="m">a<sub>i1</sub>C<sub>i1</sub> + ⋯ + a<sub>in</sub>C<sub>in</sub></span>。混用别行的元素（拿第 1 行的 a 去乘第 3 行的 C）是最隐蔽的错误。
+  </div>
+</section>
+
+<!-- ================= P14 ================= -->
+<section class="slide" id="p14">
+  <div class="slide-head"><span class="pg">P14</span><h2>三角矩阵 <span class="en">Triangular Matrices</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    • n×n <b>upper triangular matrix（上三角矩阵）</b>：主对角线<b>下方</b>的元素全为 0。<br>
+    • n×n <b>lower triangular matrix（下三角矩阵）</b>：主对角线<b>上方</b>的元素全为 0。<br>
+    若 A 是三角矩阵，则 <b>det A = 主对角线上元素的乘积</b>。
+  </div>
+  <div class="note">
+    • 证明思路（上三角）：沿第 1 列展开——该列只有 <span class="m">a<sub>11</sub></span> 非零，<span class="m">det A = a<sub>11</sub>C<sub>11</sub></span>；剩下的 (n−1)×(n−1) 仍是上三角；归纳到底。<br>
+    • 下三角同理：沿第 1 行展开。<br>
+    • 对角矩阵是两者的特例：<span class="m">det(diag(d<sub>1</sub>,…,d<sub>n</sub>)) = d<sub>1</sub>d<sub>2</sub>⋯d<sub>n</sub></span>；特别地 <span class="m">det I = 1</span>。
+  </div>
+  <div class="callout linkmem">
+    <span class="tag">🔵 与 3.2 的桥</span>
+    这是 3.2 的核心策略：用行变换把 A 化成上三角 U，再用“行变换如何改变 det”的规则把 det A 还原出来（<span class="m">det A = k·det U</span>）。P16 的总结说的正是这件事。
+  </div>
+</section>
+
+<!-- ================= P15 ================= -->
+<section class="slide" id="p15">
+  <div class="slide-head"><span class="pg">P15</span><h2>例：三个 2×2 <span class="en">Examples</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    求下列矩阵的行列式：
+    <span class="m">A =</span>
+    <span class="mwrap dt"><table><tr><td>1</td><td>1</td></tr><tr><td>2</td><td>5</td></tr></table></span>
+    <span class="m">B =</span>
+    <span class="mwrap dt"><table><tr><td>1</td><td>1</td></tr><tr><td>0</td><td>3</td></tr></table></span>
+    <span class="m">C =</span>
+    <span class="mwrap dt"><table><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td></tr></table></span>。
+    <b>答案：det(A) = 3，det(B) = 3，det(C) = 1。</b>
+  </div>
+  <div class="note">
+    • A：<span class="m">ad − bc = 1·5 − 1·2 = 3</span>。<br>
+    • B：上三角 → <span class="m">1·3 = 3</span>。<br>
+    • C：对角 → <span class="m">1·1 = 1</span>（即 <span class="m">det I = 1</span>）。
+  </div>
+  <div class="note">
+    A 与 B 行列式相同但矩阵不同——det 只提取“一个数”，不区分矩阵本身。3.2 会解释：B 恰好是 A 经一次行替换（<span class="m">R<sub>2</sub> ← R<sub>2</sub> − 2R<sub>1</sub></span>）得到的，而<b>行替换不改变 det</b>。这正是 P16 预告的方法的第一块拼图。
+  </div>
+  <div class="callout tip">
+    <span class="tag">🟢 选择算法的顺序</span>
+    2×2 用公式最快；≥3 阶先找三角结构，再找零最多的行/列。
+  </div>
+</section>
+
+<!-- ================= P16 ================= -->
+<section class="slide" id="p16">
+  <div class="slide-head"><span class="pg">P16</span><h2>总结与 3.2 预告 <span class="en">Summary</span></h2></div>
+  <div class="orig"><span class="lbl">原文要点</span>
+    按定义计算行列式很复杂，只有当矩阵是三角矩阵时才简单。因此我们不应按定义直接算一般矩阵 A 的行列式，而应设法找三角矩阵 B，使 <span class="m">det A = k·det B</span>（<span class="m">k ∈ ℝ</span>）。3.2 将介绍找 B 的方法，以及行列式的其他性质。
+  </div>
+  <div class="note">
+    • 本讲路线图：定义（递归）→ 余子式（另一种写法）→ 展开定理（怎么选行列）→ 三角矩阵（最快路径）→ 预告 3.2（化三角形）。<br>
+    • 为什么三角简单？不用递归：对角元直接相乘。<br>
+    • 3.2 预告：三类初等行变换对 det 的影响（<b>替换不变、交换变号、倍乘乘 c</b>），从而 <span class="m">det A = k·det U</span>；以及 <span class="m">det(AB) = det A·det B</span>、<span class="m">det(A<sup>T</sup>) = det A</span>。
+  </div>
+  <div class="callout key">
+    <span class="tag">🟡 学完本讲应能做到</span>
+    ① 写出任意 <span class="m">A<sub>ij</sub></span> 与 <span class="m">C<sub>ij</sub></span>；② 沿指定行/列展开，算 2×2、3×3、4×4 行列式；③ 一眼认出三角矩阵并直接乘对角元；④ 解释“为什么 det 的定义长这样”（从可逆判据反推）。
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ================= 速查卡 ================= -->
+<section class="slide" id="cheat">
+  <div class="slide-head"><h2>考试速查卡 <span class="en">Cheat Sheet</span></h2></div>
+  <table>
+    <tr><th>项目</th><th>内容</th><th>易错点</th></tr>
+    <tr><td>2×2 行列式</td><td><span class="m">det [[a,b],[c,d]] = ad − bc</span></td><td>必须是主对角积减副对角积</td></tr>
+    <tr><td>子矩阵 <span class="m">A<sub>ij</sub></span></td><td>删第 i 行、第 j 列后的 (n−1) 阶矩阵</td><td>下标“先行后列”；A<sub>ij</sub> 是矩阵不是数</td></tr>
+    <tr><td>余子式 <span class="m">C<sub>ij</sub></span></td><td><span class="m">C<sub>ij</sub> = (−1)<sup>i+j</sup> det A<sub>ij</sub></span></td><td>忘符号；把 C<sub>ij</sub> 与 det A<sub>ij</sub> 混为一谈</td></tr>
+    <tr><td>递归定义</td><td><span class="m">det A = Σ<sub>j</sub> (−1)<sup>1+j</sup> a<sub>1j</sub> det A<sub>1j</sub></span>，<span class="m">det[a] = a</span></td><td>定义只沿第一行；换行展开是定理（P13）</td></tr>
+    <tr><td>展开定理</td><td>沿任意行 i：<span class="m">Σ<sub>j</sub> a<sub>ij</sub>C<sub>ij</sub></span>；沿任意列 j 同理</td><td>元素与余子式必须同属第 i 行（列）</td></tr>
+    <tr><td>三角矩阵</td><td><span class="m">det = 主对角元之积</span>（上/下三角、对角）</td><td>只对三角矩阵成立，别乱套</td></tr>
+    <tr><td>单位矩阵</td><td><span class="m">det I = 1</span></td><td>—</td></tr>
+    <tr><td>计算策略</td><td>① 找三角结构 ② 找零最多的行/列 ③ 展开递归到 2×2</td><td>硬按第一行展开浪费时间且易错</td></tr>
+    <tr><td>Sarrus 法则 <span class="badge2">课外补充</span></td><td>仅 3×3：主方向三积之和 − 副方向三积之和</td><td>4×4 及以上<b>不能</b>用</td></tr>
+  </table>
+  <div class="callout tip">
+    <span class="tag">🟢 计算题四步模板</span>
+    ① 扫一遍：有三角结构吗？哪行/列零最多？<br>
+    ② 三角 → 对角元相乘，结束。<br>
+    ③ 否则沿选中行列展开：<span class="m">det A = Σ a<sub>ij</sub>C<sub>ij</sub></span>，每项 = 符号 × 子行列式。<br>
+    ④ 子行列式继续递归；到 2×2 用 <span class="m">ad − bc</span>。
+  </div>
+</section>
+
+<section class="slide" id="ex31">
+  <div class="slide-head"><h2>对应练习册 §3.1 的题目 <span class="en">Exercises Booklet pp. 42–44</span></h2></div>
+  <table>
+    <tr><th>题号（页码）</th><th>题目</th><th>对应讲义</th><th>关键动作 / 答案</th></tr>
+    <tr>
+      <td>Q1 a)（P42）</td>
+      <td>4×4 行列式
+        <span class="mwrap dt"><table><tr><td>2</td><td>0</td><td>−3</td><td>−1</td></tr><tr><td>0</td><td>5</td><td>4</td><td>0</td></tr><tr><td>0</td><td>0</td><td>−2</td><td>3</td></tr><tr><td>0</td><td>0</td><td>0</td><td>4</td></tr></table></span>
+      </td>
+      <td>P14</td>
+      <td>识别上三角：<span class="m">2·5·(−2)·4 = −80</span></td>
+    </tr>
+    <tr>
+      <td>Q1 b)（P42）</td>
+      <td>4×4 行列式
+        <span class="mwrap dt"><table><tr><td>2</td><td>3</td><td>0</td><td>−2</td></tr><tr><td>1</td><td>4</td><td>5</td><td>6</td></tr><tr><td>0</td><td>0</td><td>2</td><td>3</td></tr><tr><td>0</td><td>0</td><td>1</td><td>5</td></tr></table></span>
+      </td>
+      <td>P13</td>
+      <td>第 1 列只有两个非零 → 沿第 1 列展开：<span class="m">2·28 + 1·(−21) = 35</span></td>
+    </tr>
+    <tr>
+      <td>Q1 c)（P42）</td>
+      <td>4×4 行列式
+        <span class="mwrap dt"><table><tr><td>0</td><td>0</td><td>0</td><td>3</td></tr><tr><td>0</td><td>0</td><td>2</td><td>0</td></tr><tr><td>0</td><td>−1</td><td>0</td><td>0</td></tr><tr><td>5</td><td>0</td><td>0</td><td>0</td></tr></table></span>
+      </td>
+      <td>P13</td>
+      <td>沿第 1 行（只有 a<sub>14</sub> = 3）展开，得 <span class="m">−30</span>；副对角排列的符号为 <span class="m">(−1)<sup>n(n−1)/2</sup> = +1</span></td>
+    </tr>
+    <tr>
+      <td>Q2（P43）</td>
+      <td>用余子式展开求 5×5 行列式，每步选计算量最小的行列</td>
+      <td>P13、P11</td>
+      <td>第 2 行只有 4 → <span class="m">−4·det A<sub>23</sub></span>；4×4 的第 2 列只有 1 → 化到 3×3（det = 66）；合计 <span class="m">−264</span></td>
+    </tr>
+    <tr>
+      <td>Q3（P44）</td>
+      <td>三个初等矩阵（k ≠ 0）的行列式、逆矩阵及其行列式</td>
+      <td>P14 + 2.2</td>
+      <td>E<sub>1</sub>：上三角 <span class="m">det = 1</span>，E<sub>1</sub><sup>−1</sup> 把 k 换成 −k，det = 1；E<sub>2</sub>：对角 <span class="m">det = k</span>，E<sub>2</sub><sup>−1</sup> = diag(1/k, 1, 1)，det = 1/k；E<sub>3</sub>：交换第 2、3 行 <span class="m">det = −1</span>，E<sub>3</sub><sup>−1</sup> = E<sub>3</sub>，det = −1</td>
+    </tr>
+    <tr>
+      <td>Review（P47）</td>
+      <td>7 道 True/False</td>
+      <td>—</td>
+      <td>多数属于 §3.2 内容，学完 3.2 再做；#3“det = 对角元之积”<b>只对三角矩阵成立</b></td>
+    </tr>
+  </table>
+  <div class="callout linkmem">
+    <span class="tag">🔵 做题顺序建议</span>
+    先做 Q1（练“识别结构 + 展开”），再做 Q2（练“每步选零最多的行列”），最后 Q3（提前触碰 3.2：初等矩阵的行列式决定了行变换如何改变 det）。
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>制作：基于课程课件《MTH028 3.1 Definition of Determinants》（16 张幻灯片）整理的中文批注版，供 MTH028 复习使用。术语与课程英文表述保持一致，考试请按英文书写。</p>
+</footer>
+
+</body>
+</html>
