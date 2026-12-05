@@ -4,6 +4,10 @@
 
   const KEY = 'mth028.fieldnotes.v1';
   const STATE_VERSION = 1;
+  const GATE_ORIGIN = 'https://mth028-field-notes.pages.dev';
+
+  const gateUrl = (path) =>
+    location.hostname.endsWith('.pages.dev') ? path : `${GATE_ORIGIN}/${path}`;
 
   const defaultState = () => ({
     version: STATE_VERSION,
@@ -134,6 +138,45 @@
     }
   }
 
+  async function initAuthNav() {
+    const nav = $('.nav');
+    if (!nav) return;
+    const shopLink = () => {
+      const a = document.createElement('a');
+      a.className = 'nav-auth';
+      a.href = gateUrl('login.html');
+      a.textContent = '解锁题库';
+      nav.appendChild(a);
+    };
+    if (!/^https?:$/.test(location.protocol)) return;
+    if (!location.hostname.endsWith('.pages.dev')) { shopLink(); return; }
+    try {
+      const res = await fetch('/api/me', {
+        headers: { Accept: 'application/json' },
+        cache: 'no-store'
+      });
+      if (!res.ok) { shopLink(); return; }
+      const me = await res.json();
+      const a = document.createElement('a');
+      a.className = 'nav-auth';
+      if (me.authenticated) {
+        a.href = '#';
+        a.textContent = me.role === 'owner' ? '站长 · 退出' : '已解锁 · 退出';
+        a.addEventListener('click', async (e) => {
+          e.preventDefault();
+          try { await fetch('/api/logout', { method: 'POST' }); } catch (err) { /* ignore */ }
+          location.href = '/';
+        });
+      } else {
+        a.href = 'login.html';
+        a.textContent = '解锁题库';
+      }
+      nav.appendChild(a);
+    } catch (err) {
+      shopLink();
+    }
+  }
+
   /* ---------- home ---------- */
   function initHome() {
     const d = $('#days-left');
@@ -240,7 +283,7 @@
           ${sec.pitfall ? `<div class="pitfall"><span class="label">Trap</span>${sec.pitfall}</div>` : ''}
           <div class="sec-foot">
             <button class="btn btn-sm ${done ? 'btn-accent' : ''}" id="mark-done">${done ? '✓ 已掌握' : '标记为已掌握'}</button>
-            <a class="btn btn-sm btn-ghost" href="practice.html?chapter=${ch.id}">刷本章题 →</a>
+            <a class="btn btn-sm btn-ghost" href="${gateUrl('practice.html')}?chapter=${ch.id}">刷本章题 →</a>
           </div>
         </article>
         <div class="prevnext">
@@ -282,6 +325,7 @@
   window.MTH = { Store, $, $$, el, esc, param, daysUntil, pad, LETTERS };
   document.addEventListener('DOMContentLoaded', () => {
     initNav();
+    initAuthNav();
     initHome();
     initLearn();
   });

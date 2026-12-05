@@ -101,6 +101,11 @@ p{margin:0 0 .9em}
 .nav a.active::after{
   content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2.5px;background:var(--accent);
 }
+.nav a.nav-auth{
+  margin-left:6px;padding:6px 11px;border:1.5px solid var(--accent);
+  color:var(--accent);font-weight:700;
+}
+.nav a.nav-auth:hover{background:var(--accent);color:#fff}
 .nav-count{
   display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;
   font-family:var(--font-mono);font-size:10px;line-height:16px;text-align:center;
