@@ -2,129 +2,177 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MTH028 Linear Algebra I · 学习资料</title>
-<style>
-  :root{
-    --bg:#f6f5fb; --card:#ffffff; --ink:#231f34; --muted:#6b6580;
-    --accent:#6c4cf1; --accent2:#9a7bff; --line:#e5e1f2;
-    --tag-bg:#efeaff; --tag-ink:#5a3fd6;
-    --shadow:0 10px 30px rgba(76,52,160,.10);
-  }
-  *{box-sizing:border-box}
-  body{
-    margin:0; font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-    background:
-      radial-gradient(1200px 500px at 85% -10%, rgba(154,123,255,.18), transparent 60%),
-      radial-gradient(900px 420px at -10% 0%, rgba(108,76,241,.10), transparent 55%),
-      var(--bg);
-    color:var(--ink); line-height:1.7;
-  }
-  .wrap{max-width:960px; margin:0 auto; padding:56px 24px 64px}
-  header.hero{
-    background:linear-gradient(135deg,#5b3df0 0%, #8b6bff 55%, #b39dff 100%);
-    border-radius:22px; padding:44px 40px; color:#fff;
-    box-shadow:var(--shadow); position:relative; overflow:hidden;
-  }
-  header.hero::after{
-    content:""; position:absolute; right:-60px; top:-60px; width:240px; height:240px;
-    border-radius:50%; background:rgba(255,255,255,.12);
-  }
-  header.hero::before{
-    content:""; position:absolute; right:60px; bottom:-90px; width:180px; height:180px;
-    border-radius:50%; background:rgba(255,255,255,.10);
-  }
-  .eyebrow{font-size:13px; letter-spacing:.14em; text-transform:uppercase; opacity:.85; margin:0 0 10px}
-  h1{margin:0 0 10px; font-size:clamp(26px,4vw,38px); line-height:1.25}
-  .sub{margin:0; max-width:640px; opacity:.92; font-size:15.5px}
-  .badges{margin-top:18px; display:flex; flex-wrap:wrap; gap:8px}
-  .badge{
-    font-size:12.5px; padding:4px 11px; border-radius:999px;
-    background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.28);
-  }
-  h2.sec{margin:44px 0 16px; font-size:19px; display:flex; align-items:center; gap:10px}
-  h2.sec::before{content:""; width:6px; height:20px; border-radius:3px; background:linear-gradient(180deg,var(--accent),var(--accent2))}
-  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:16px}
-  a.card{
-    display:block; text-decoration:none; color:inherit; background:var(--card);
-    border:1px solid var(--line); border-radius:16px; padding:22px 22px 18px;
-    box-shadow:0 2px 10px rgba(76,52,160,.05);
-    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
-  }
-  a.card:hover{transform:translateY(-3px); border-color:#c9bcf5; box-shadow:var(--shadow)}
-  .tag{
-    display:inline-block; font-size:12px; font-weight:600; color:var(--tag-ink);
-    background:var(--tag-bg); padding:2px 10px; border-radius:999px; margin-bottom:12px;
-  }
-  .card h3{margin:0 0 6px; font-size:17px; line-height:1.4}
-  .card p{margin:0; font-size:13.5px; color:var(--muted)}
-  .card .go{display:inline-block; margin-top:14px; font-size:13px; font-weight:600; color:var(--accent)}
-  .card .go::after{content:" →"}
-  .note{
-    margin-top:40px; padding:16px 20px; border-radius:14px;
-    background:#fbfaff; border:1px dashed #d8cff2; font-size:13.5px; color:var(--muted);
-  }
-  footer{margin-top:40px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center}
-  footer a{color:var(--accent); text-decoration:none}
-  footer a:hover{text-decoration:underline}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTH028 期末复习 · Field Notes</title>
+<meta name="description" content="MTH028 Linear Algebra I 期末复习：知识点、自编题库、120 分钟模拟考试与公式表。">
+<link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body>
-<div class="wrap">
 
-  <header class="hero">
-    <p class="eyebrow">XJTLU · MTH028</p>
-    <h1>Linear Algebra I 学习资料</h1>
-    <p class="sub">个人整理的中文批注讲义与交互式练习室。按课堂课件页序组织：原文要点 → 中文讲解 → 推导 → 考点与易错提醒 → 速查卡。</p>
-    <div class="badges">
-      <span class="badge">中文批注讲义 ×3</span>
-      <span class="badge">交互式练习室</span>
-      <span class="badge">单文件 · 无需安装 · 可离线</span>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">λ</span>
+      <span class="brand-text"><b>MTH028 Field Notes</b><small>Linear Algebra I · Final</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav" aria-label="主菜单">
+      <a href="index.html">首页</a>
+      <a href="learn.html">知识点</a>
+      <a href="practice.html">刷题</a>
+      <a href="exam.html">模拟考试</a>
+      <a href="formulas.html">公式表</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">MTH028 · Linear Algebra I · 2026–27 Semester 1</div>
+        <h1>把矩阵，<br>变成<span class="under">确定的分数</span>。</h1>
+        <p class="hero-sub">闭卷 120 分钟，28 题、100 分：12 判断 + 8 选择 + 5 填空 + 3 大题。把行化简、可逆定理、行列式与特征值，压缩成一套可执行的步骤。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="practice.html">开始刷题 →</a>
+          <a class="btn" href="learn.html">读知识点</a>
+          <a class="btn btn-ghost" href="exam.html">先做一套模拟卷</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="kicker">Countdown</div>
+        <div class="countdown"><b id="days-left">—</b><span>天后进入考试周<br>12 月 14 日起 · 具体场次看 ebridge</span></div>
+        <ul class="mini-list">
+          <li><span>形式</span><b>闭卷 · Casio fx-82</b></li>
+          <li><span>结构</span><b>12×2 + 8×3 + 5×4 + 32</b></li>
+          <li><span>作答</span><b>English only · A3</b></li>
+          <li><span>范围</span><b>Ch1–3 · Ch5（不含 2.4、3.3、Ch4）</b></li>
+        </ul>
+      </aside>
     </div>
-  </header>
 
-  <h2 class="sec">中文批注讲义</h2>
-  <div class="grid">
-    <a class="card" href="notes/mth028-2.9-dimension-and-rank.html">
-      <span class="tag">§2.9</span>
-      <h3>Dimension and Rank</h3>
-      <p>子空间的维数、秩与基；基与坐标、秩定理，以及配套练习与速查卡。</p>
-      <span class="go">开始阅读</span>
-    </a>
-    <a class="card" href="notes/mth028-3.1-introduction-to-determinants.html">
-      <span class="tag">§3.1</span>
-      <h3>Introduction to Determinants</h3>
-      <p>从 2×2 可逆判据推进行列式定义、余子式展开定理与三角矩阵捷径。</p>
-      <span class="go">开始阅读</span>
-    </a>
-    <a class="card" href="notes/mth028-3.2-properties-of-determinants.html">
-      <span class="tag">§3.2</span>
-      <h3>Properties of Determinants</h3>
-      <p>三条行变换规则、线性性质、可逆判据与行列式运算关系，含完整例题与练习答案。</p>
-      <span class="go">开始阅读</span>
-    </a>
+    <div class="exam-strip">
+      <div><b>120</b><small>minutes</small></div>
+      <div><b>28</b><small>questions</small></div>
+      <div><b>100</b><small>marks</small></div>
+      <div><b>A3</b><small>answer sheet</small></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <div>
+        <h2>四章，一张地图</h2>
+        <p>只收考试范围。每章标注了它在卷面上的位置。进度只记在你这台设备上。</p>
+      </div>
+      <a class="more" href="learn.html">打开全部知识点 →</a>
+    </div>
+
+    <div class="chapter-grid">
+      <a class="chapter-card" href="learn.html?s=1.1" data-chapter="ch1">
+        <span class="num">01</span>
+        <h3>线性方程组与向量</h3>
+        <div class="en">Linear Equations in Linear Algebra</div>
+        <p>行化简、解集参数化、Span、线性无关、线性变换。Section A/B 的主要素材。</p>
+        <div class="meta"><span>7 节</span><span data-progress-label>0/7 节</span></div>
+        <div class="bar"><i style="width:0%"></i></div>
+      </a>
+      <a class="chapter-card" href="learn.html?s=2.1" data-chapter="ch2">
+        <span class="num">02</span>
+        <h3>矩阵代数</h3>
+        <div class="en">Matrix Algebra</div>
+        <p>矩阵运算、逆矩阵、可逆矩阵定理、子空间、秩与维数。填空与大题的共同基础。</p>
+        <div class="meta"><span>5 节</span><span data-progress-label>0/5 节</span></div>
+        <div class="bar"><i style="width:0%"></i></div>
+      </a>
+      <a class="chapter-card accent" href="learn.html?s=3.1" data-chapter="ch3">
+        <span class="num">03</span>
+        <h3>行列式</h3>
+        <div class="en">Determinants</div>
+        <p>3.1–3.2：余子式展开、行列式性质、用 det 判断可逆。3.3 不考。</p>
+        <div class="meta"><span>2 节</span><span data-progress-label>0/2 节</span></div>
+        <div class="bar"><i style="width:0%"></i></div>
+      </a>
+      <a class="chapter-card" href="learn.html?s=5.1" data-chapter="ch5">
+        <span class="num">05</span>
+        <h3>特征值与特征向量</h3>
+        <div class="en">Eigenvalues &amp; Eigenvectors</div>
+        <p>特征方程、特征空间、对角化与 A^k。Section D 的重头戏。</p>
+        <div class="meta"><span>3 节</span><span data-progress-label>0/3 节</span></div>
+        <div class="bar"><i style="width:0%"></i></div>
+      </a>
+    </div>
+
+    <div class="action-grid">
+      <a class="action-card dark" href="practice.html">
+        <div class="kicker" style="color:#e0a087">Practice</div>
+        <h3>按章刷题</h3>
+        <p>自编选择题，覆盖全部 17 节。即时判定、逐步解析、错题本与收藏。</p>
+        <span class="arrow">进入题场 →</span>
+      </a>
+      <a class="action-card" href="exam.html">
+        <div class="kicker">Mock exam</div>
+        <h3>120 分钟模拟卷</h3>
+        <p>自编 28 题：12 判断 + 8 选择 + 5 填空 + 3 大题，客观题自动判分，大题按评分点自评。</p>
+        <span class="arrow">开始模拟 →</span>
+      </a>
+      <a class="action-card" href="formulas.html">
+        <div class="kicker">Cheat sheet</div>
+        <h3>一页公式表</h3>
+        <p>考前最后 30 分钟只看这一页。可逆定理、秩定理、特征方程一次过。</p>
+        <span class="arrow">查看公式 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <div>
+        <h2>今天做什么</h2>
+        <p>按 12/6–12/14 的九天计划推进；进度落后也不必追，按当天建议走。</p>
+      </div>
+      <a class="more" href="exam.html">直接模考 →</a>
+    </div>
+    <div class="plan-card">
+      <div class="plan-date"><span id="plan-date">12/06</span><small>DAY</small></div>
+      <div>
+        <h4 id="plan-title">诊断：先定位失分区</h4>
+        <p id="plan-text">限时 40 分钟只做模拟卷 Section A + B（20 题），标记“确定 / 不确定 / 猜”，统计每章错误率。</p>
+      </div>
+      <a class="btn btn-sm" href="practice.html">开始</a>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <div>
+        <h2>你的记录</h2>
+        <p>数据保存在本机浏览器；换设备不会同步。</p>
+      </div>
+      <a class="more" href="practice.html?mode=wrong">打开错题本 →</a>
+    </div>
+    <div class="exam-strip" style="margin-top:0">
+      <div><b id="stat-studied">0</b><small>sections studied</small></div>
+      <div><b id="stat-attempted">0</b><small>questions seen</small></div>
+      <div><b id="stat-accuracy">—</b><small>accuracy</small></div>
+      <div><b id="stat-bookmarks">0</b><small>bookmarked</small></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-in">
+    <div>
+      <b>MTH028 Field Notes</b>
+      <small>Linear Algebra I · 期末复习 · 2026-12 · Week 14</small>
+    </div>
+    <div class="footer-note">
+      <small>个人复习资料，不替代课程官方材料。题目与模拟卷为原创自编；考试范围与要求以课程通知为准。所有进度仅存于本机 localStorage。</small>
+    </div>
   </div>
+</footer>
 
-  <h2 class="sec">练习</h2>
-  <div class="grid">
-    <a class="card" href="practice/mth028-practice-room.html">
-      <span class="tag">Practice Room</span>
-      <h3>交互式练习室</h3>
-      <p>按章节选择练习，自动判分并显示解析；进度保存在浏览器本地，可导出备份。</p>
-      <span class="go">进入练习室</span>
-    </a>
-  </div>
-
-  <p class="note">本页面与讲义均为个人学习整理，<strong>不包含</strong>任何课程官方课件、练习册、作业或考试材料。课程名称、教材与课件版权归西交利物浦大学及原作者所有。</p>
-
-  <footer>
-    <span>© 2026 Zhanyu Shi</span>
-    <span>·</span>
-    <a href="https://github.com/szy0387-beep/mth028-linear-algebra">GitHub 仓库</a>
-    <span>·</span>
-    <span>仅限学习参考，请勿用于商业用途</span>
-  </footer>
-
-</div>
+<script src="data/knowledge.js?v=2"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>
